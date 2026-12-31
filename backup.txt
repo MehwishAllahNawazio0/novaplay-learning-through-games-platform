@@ -1,0 +1,146 @@
+NV DISCOVER DATA.JS
+
+
+/* ==========================================================
+   NOVAPLAY — Discover More Games (data)
+   Sirf yahan titles / grades / icons / colors / links badlein.
+   Kisi ek game ki alag path wali picture chahiye to us game ke object mein  img: './path/pic.webp'  likh dein.
+   ========================================================== */
+window.NV_DISCOVER = {
+  speed: { desktop: 38, mobile: 28 }, /* pixels per second */
+
+  /* PICTURES: apni picture is folder mein rakhein, file ka naam = game id.
+     Misal: ./public/images/discover/rainbow-sort.webp
+     Picture mile to card mein wohi dikhti hai, na mile to built-in drawing rehti hai.
+     Recommended size: 800 x 600 (4:3). */
+  imageBase: './public/images/discover/',
+  extensions: ['webp', 'png', 'jpg', 'jpeg'],
+
+  rows: [
+    [
+      { id: 'rainbow-sort',   title: 'Rainbow Sort Adventure', topic: 'Colors & Sorting',     grade: 'Pre-K',        icon: 'fa-palette',        a: '#ff5d73', b: '#ffb703' },
+      { id: 'animal-count',   title: 'Little Animal Count',    topic: 'Counting',             grade: 'Pre-K',        icon: 'fa-paw',            a: '#7ccf1d', b: '#14a3a8' },
+      { id: 'phonics-pop',    title: 'Phonics Pop',            topic: 'Phonics & Sounds',     grade: 'Kindergarten', icon: 'fa-comment-dots',   a: '#ff9f1c', b: '#ff5d73' },
+      { id: 'number-train',   title: 'Number Train',           topic: 'Number Sequencing',    grade: 'Kindergarten', icon: 'fa-train',          a: '#00b7e5', b: '#2b59d1' },
+      { id: 'math-basket',    title: 'Math Basket Challenge',  topic: 'Addition & Subtraction', grade: 'Grades 1 – 2', icon: 'fa-basket-shopping', a: '#ffc400', b: '#ff8a1f' },
+      { id: 'word-scramble',  title: 'Word Scramble Island',   topic: 'Vocabulary & Spelling', grade: 'Grades 1 – 2', icon: 'fa-spell-check',   a: '#a53bb5', b: '#ff5d9e' }
+    ],
+    [
+      { id: 'mini-market',    title: 'Mini Market Adventure',  topic: 'Money & Mathematics',  grade: 'Grades 1 – 2', icon: 'fa-store',          a: '#14a3a8', b: '#00d6c4' },
+      { id: 'multiplication', title: 'Multiplication Speedway', topic: 'Multiplication',      grade: 'Grades 3 – 4', icon: 'fa-xmark',          a: '#ff3366', b: '#ff8a1f' },
+      { id: 'fraction-match', title: 'Fraction Match-Up',      topic: 'Fractions',            grade: 'Grades 3 – 4', icon: 'fa-chart-pie',      a: '#00d084', b: '#7ccf1d' },
+      { id: 'water-cycle',    title: 'Water Cycle Adventure',  topic: 'Science',              grade: 'Grades 3 – 4', icon: 'fa-cloud-rain',     a: '#19c9d6', b: '#2b59d1' },
+      { id: 'equation-escape', title: 'Equation Escape',       topic: 'Algebra',              grade: 'Grades 5 – 6', icon: 'fa-square-root-variable', a: '#ff9a1f', b: '#f2453d' },
+      { id: 'code-robot',     title: 'Code the Robot',         topic: 'Computational Thinking', grade: 'Grades 5 – 6', icon: 'fa-robot',        a: '#2b59d1', b: '#00b7e5' }
+    ]
+  ],
+
+  hrefBase: 'games/' /* card link = games/<id>/ */
+};
+
+
+============================================================================
+NV-DISCOVER ART .JS
+/* ==========================================================
+   NOVAPLAY — Discover More Games: card pictures (original SVG scenes)
+   Apni real picture lagani ho to nv-discover-data.js mein us game ka `img` likh dein.
+   ========================================================== */
+(function () {
+  'use strict';
+
+  var F = "font-family:'Titan One','Fredoka',sans-serif";
+  function scene(id, c1, c2, body) {
+    return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="da-' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#da-' + id + ')"/>' + body + '</svg>';
+  }
+  var cloud = function (x, y, s) {
+    return '<g fill="#fff" fill-opacity=".9" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="-18" cy="-8" rx="18" ry="14"/><ellipse cx="14" cy="-12" rx="20" ry="16"/></g>';
+  };
+
+  window.NV_DISCOVER_ART = {
+
+    'rainbow-sort': scene('rs', '#8fe3ff', '#e4f9ff',
+      cloud(70, 60, 1) + cloud(330, 90, .8) +
+      '<g fill="none" stroke-width="15" stroke-linecap="round"><path d="M50 200A150 150 0 0 1 350 200" stroke="#ff4d5e"/><path d="M72 200A128 128 0 0 1 328 200" stroke="#ff9f1c"/><path d="M94 200A106 106 0 0 1 306 200" stroke="#ffd23f"/><path d="M116 200A84 84 0 0 1 284 200" stroke="#4cc76a"/><path d="M138 200A62 62 0 0 1 262 200" stroke="#2b8be8"/></g>' +
+      '<rect x="40" y="228" width="84" height="56" rx="12" fill="#ff4d5e"/><rect x="158" y="228" width="84" height="56" rx="12" fill="#ffd23f"/><rect x="276" y="228" width="84" height="56" rx="12" fill="#2b8be8"/>' +
+      '<circle cx="82" cy="222" r="17" fill="#ff4d5e" stroke="#fff" stroke-width="3"/><circle cx="200" cy="222" r="17" fill="#ffd23f" stroke="#fff" stroke-width="3"/><circle cx="318" cy="222" r="17" fill="#2b8be8" stroke="#fff" stroke-width="3"/>' +
+      '<circle cx="150" cy="150" r="13" fill="#4cc76a" stroke="#fff" stroke-width="3"/><path d="M150 168v22" stroke="#fff" stroke-width="3" stroke-dasharray="3 5"/>'),
+
+    'animal-count': scene('ac', '#d5f58b', '#7fd957',
+      '<circle cx="330" cy="60" r="30" fill="#ffe27a"/>' +
+      '<rect x="296" y="86" width="70" height="70" rx="14" fill="#fff"/><text x="331" y="140" text-anchor="middle" font-size="58" fill="#ff7a1a" style="' + F + '">3</text>' +
+      [[80, 190], [170, 205], [260, 190]].map(function (p) {
+        return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><ellipse cx="0" cy="36" rx="30" ry="8" fill="#000" fill-opacity=".12"/><circle cx="0" cy="0" r="34" fill="#ffd23f"/><circle cx="-12" cy="-6" r="5" fill="#26323a"/><circle cx="12" cy="-6" r="5" fill="#26323a"/><path d="M-8 6 L8 6 L0 18Z" fill="#ff8a1f"/><path d="M-6 -34 Q0 -50 6 -34" fill="none" stroke="#ffb703" stroke-width="5" stroke-linecap="round"/><path d="M-12 34v10M12 34v10" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"/></g>';
+      }).join('') +
+      '<path d="M0 262 Q100 244 200 262 T400 258 V300 H0Z" fill="#4cb84a"/>'),
+
+    'phonics-pop': scene('pp', '#ffb347', '#ff5d73',
+      [['A', 100, 130, 62, '#ffd23f'], ['B', 210, 95, 52, '#4cc76a'], ['C', 300, 175, 58, '#2b8be8'], ['D', 190, 215, 40, '#ff4d9e']].map(function (b) {
+        return '<g><circle cx="' + b[1] + '" cy="' + b[2] + '" r="' + b[3] + '" fill="' + b[4] + '" stroke="#fff" stroke-width="5"/><ellipse cx="' + (b[1] - b[3] * .35) + '" cy="' + (b[2] - b[3] * .4) + '" rx="' + b[3] * .2 + '" ry="' + b[3] * .11 + '" fill="#fff" fill-opacity=".6"/><text x="' + b[1] + '" y="' + (b[2] + b[3] * .36) + '" text-anchor="middle" font-size="' + b[3] * 1.05 + '" fill="#fff" style="' + F + '">' + b[0] + '</text></g>';
+      }).join('') +
+      '<g fill="#fff"><path d="M40 60 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M350 50 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><circle cx="60" cy="230" r="5"/><circle cx="360" cy="250" r="6"/></g>'),
+
+    'number-train': scene('nt', '#8fdcff', '#e6f8ff',
+      cloud(90, 55, 1) + cloud(320, 80, .9) +
+      '<rect y="228" width="400" height="72" fill="#7ccf4a"/><rect y="236" width="400" height="8" fill="#8a6a45"/>' +
+      '<g><rect x="30" y="150" width="104" height="72" rx="10" fill="#2b8be8"/><rect x="86" y="118" width="48" height="40" rx="8" fill="#1f6fc2"/><rect x="40" y="122" width="22" height="30" rx="4" fill="#ff4d5e"/><circle cx="52" cy="108" r="12" fill="#fff" fill-opacity=".7"/><circle cx="68" cy="88" r="9" fill="#fff" fill-opacity=".5"/><rect x="96" y="128" width="26" height="20" rx="4" fill="#bfeaff"/><circle cx="62" cy="228" r="16" fill="#26323a"/><circle cx="110" cy="228" r="16" fill="#26323a"/></g>' +
+      [['1', 150, '#ffd23f'], ['2', 232, '#4cc76a'], ['3', 314, '#ff4d9e']].map(function (c) {
+        return '<g><rect x="' + c[1] + '" y="158" width="72" height="64" rx="10" fill="' + c[2] + '"/><text x="' + (c[1] + 36) + '" y="206" text-anchor="middle" font-size="46" fill="#fff" style="' + F + '">' + c[0] + '</text><circle cx="' + (c[1] + 18) + '" cy="228" r="13" fill="#26323a"/><circle cx="' + (c[1] + 54) + '" cy="228" r="13" fill="#26323a"/></g>';
+      }).join('')),
+
+    'math-basket': scene('mb', '#fff3b0', '#ffd36e',
+      '<rect x="22" y="22" width="130" height="58" rx="14" fill="#fff"/><text x="87" y="64" text-anchor="middle" font-size="38" fill="#ff7a1a" style="' + F + '">3 + 2</text>' +
+      [[150, 150], [210, 140], [260, 160], [180, 178], [235, 182]].map(function (a) {
+        return '<g><circle cx="' + a[0] + '" cy="' + a[1] + '" r="30" fill="#ff4d5e"/><ellipse cx="' + (a[0] - 10) + '" cy="' + (a[1] - 10) + '" rx="8" ry="5" fill="#fff" fill-opacity=".5"/><path d="M' + a[0] + ' ' + (a[1] - 30) + ' q4 -14 12 -16" stroke="#6b4a2f" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="' + (a[0] + 14) + '" cy="' + (a[1] - 40) + '" rx="10" ry="5" fill="#4cc76a" transform="rotate(-25 ' + (a[0] + 14) + ' ' + (a[1] - 40) + ')"/></g>';
+      }).join('') +
+      '<path d="M96 188 H324 L296 276 H124Z" fill="#c98a4b"/><path d="M96 188 H324" stroke="#9a6430" stroke-width="10" stroke-linecap="round"/><g stroke="#9a6430" stroke-width="4" opacity=".7"><path d="M112 216 H308M120 244 H300M160 190 L150 276M210 190 V276M260 190 L270 276"/></g>' +
+      '<path d="M110 190 Q210 100 310 190" fill="none" stroke="#9a6430" stroke-width="9" stroke-linecap="round" opacity="0"/>'),
+
+    'word-scramble': scene('ws', '#8fe9ff', '#2bb0e8',
+      '<circle cx="340" cy="52" r="26" fill="#ffe27a"/>' +
+      '<path d="M0 248 Q50 236 100 248 T200 248 T300 248 T400 248 V300 H0Z" fill="#1f8fd0"/><path d="M0 268 Q50 256 100 268 T200 268 T300 268 T400 268 V300 H0Z" fill="#1a7fbb"/>' +
+      '<ellipse cx="200" cy="236" rx="120" ry="30" fill="#f2d391"/><path d="M200 232 Q196 170 206 120" stroke="#8a5a2b" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="#3fb85a"><path d="M206 122 Q250 96 276 124 Q240 112 206 122Z"/><path d="M206 122 Q170 92 138 112 Q172 108 206 122Z"/><path d="M206 122 Q236 82 270 86 Q238 98 206 122Z"/><path d="M206 122 Q176 80 142 82 Q176 92 206 122Z"/></g>' +
+      [['W', 44, 110, -14], ['O', 100, 70, 8], ['R', 282, 150, 12], ['D', 336, 118, -10]].map(function (t) {
+        return '<g transform="translate(' + t[1] + ' ' + t[2] + ') rotate(' + t[3] + ')"><rect x="-26" y="-26" width="52" height="52" rx="10" fill="#fff" stroke="#ffb703" stroke-width="4"/><text y="14" text-anchor="middle" font-size="38" fill="#ff7a1a" style="' + F + '">' + t[0] + '</text></g>';
+      }).join('')),
+
+    'mini-market': scene('mm', '#ffe7a1', '#ffbf5a',
+      '<rect x="60" y="120" width="280" height="150" fill="#fff4dd"/><rect x="60" y="214" width="280" height="56" fill="#b9793f"/>' +
+      '<path d="M44 70 H356 L336 128 H64Z" fill="#fff"/><g fill="#ff4d5e"><path d="M44 70 H88 L96 128 H64Z"/><path d="M132 70 H176 L180 128 H140Z"/><path d="M220 70 H264 L260 128 H220Z"/><path d="M308 70 H356 L336 128 H304Z"/></g>' +
+      '<rect x="80" y="170" width="240" height="8" rx="4" fill="#9a6430"/>' +
+      '<circle cx="110" cy="156" r="14" fill="#ff4d5e"/><circle cx="140" cy="158" r="14" fill="#ff9f1c"/><circle cx="170" cy="156" r="14" fill="#4cc76a"/><rect x="214" y="136" width="30" height="34" rx="6" fill="#ffd23f"/><rect x="254" y="136" width="30" height="34" rx="6" fill="#2b8be8"/>' +
+      '<g><circle cx="140" cy="244" r="22" fill="#ffd23f" stroke="#e0a100" stroke-width="4"/><text x="140" y="254" text-anchor="middle" font-size="26" fill="#a86f00" style="' + F + '">$</text><circle cx="196" cy="250" r="18" fill="#ffd23f" stroke="#e0a100" stroke-width="4"/><circle cx="196" cy="250" r="9" fill="none" stroke="#e0a100" stroke-width="3"/></g>'),
+
+    'multiplication': scene('mu', '#ffb15a', '#ff4d6e',
+      '<rect x="90" y="30" width="220" height="66" rx="14" fill="#fff"/><text x="200" y="78" text-anchor="middle" font-size="46" fill="#ff3d6e" style="' + F + '">6 × 7</text>' +
+      '<rect y="214" width="400" height="86" fill="#4a4f66"/><path d="M0 258 H400" stroke="#fff" stroke-width="6" stroke-dasharray="30 22"/>' +
+      '<g stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"><path d="M24 150 H90M10 176 H70M30 200 H96"/></g>' +
+      '<g><path d="M110 196 Q120 150 170 148 H236 Q282 150 300 196Z" fill="#ff2e55"/><path d="M168 152 Q180 124 214 124 Q250 124 262 152Z" fill="#bfeaff"/><rect x="100" y="190" width="214" height="30" rx="14" fill="#ff2e55"/><rect x="214" y="136" width="4" height="16" fill="#fff"/><circle cx="154" cy="222" r="24" fill="#26323a"/><circle cx="154" cy="222" r="10" fill="#cfd8dc"/><circle cx="268" cy="222" r="24" fill="#26323a"/><circle cx="268" cy="222" r="10" fill="#cfd8dc"/></g>'),
+
+    'fraction-match': scene('fm', '#c9f7c4', '#6fdc8c',
+      '<g transform="translate(120 160)"><circle r="84" fill="#f2c27a"/><circle r="72" fill="#ff7a59"/><g stroke="#f2c27a" stroke-width="5"><path d="M0 -72V72M-72 0H72"/></g><g fill="#ffe27a"><circle cx="-34" cy="-30" r="8"/><circle cx="34" cy="34" r="8"/><circle cx="-30" cy="38" r="8"/></g></g>' +
+      '<g transform="translate(300 100) rotate(18)"><path d="M0 0 L70 -30 A76 76 0 0 1 70 30Z" fill="#ff7a59" stroke="#f2c27a" stroke-width="8" stroke-linejoin="round"/></g>' +
+      '<rect x="262" y="172" width="104" height="82" rx="16" fill="#fff"/><text x="314" y="208" text-anchor="middle" font-size="34" fill="#ff7a1a" style="' + F + '">1</text><path d="M290 216 H338" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"/><text x="314" y="248" text-anchor="middle" font-size="34" fill="#ff7a1a" style="' + F + '">4</text>'),
+
+    'water-cycle': scene('wc', '#9fe0ff', '#4aa8ff',
+      '<circle cx="62" cy="62" r="30" fill="#ffd23f"/><g stroke="#ffd23f" stroke-width="6" stroke-linecap="round"><path d="M62 12v12M62 100v12M12 62h12M100 62h12M26 26l9 9M89 89l9 9M98 26l-9 9M35 89l-9 9"/></g>' +
+      cloud(250, 78, 1.9) +
+      '<g fill="#2b8be8" stroke="#fff" stroke-width="2"><path d="M214 128q8 14 0 20q-8 -6 0 -20Z"/><path d="M250 138q8 14 0 20q-8 -6 0 -20Z"/><path d="M286 128q8 14 0 20q-8 -6 0 -20Z"/><path d="M232 160q8 14 0 20q-8 -6 0 -20Z"/><path d="M268 162q8 14 0 20q-8 -6 0 -20Z"/></g>' +
+      '<path d="M0 232 L70 150 L120 210 L160 170 L220 232Z" fill="#6aa86b"/><path d="M70 150 L52 172 L68 168 L80 176Z" fill="#fff"/>' +
+      '<path d="M0 246 Q50 232 100 246 T200 246 T300 246 T400 246 V300 H0Z" fill="#1f7fe0"/><path d="M0 270 Q50 258 100 270 T200 270 T300 270 T400 270 V300 H0Z" fill="#1768bd"/>' +
+      '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M340 230 Q372 190 350 150"/><path d="M342 140 l8 12 l10 -10"/></g>'),
+
+    'equation-escape': scene('ee', '#ffb066', '#ff6a3d',
+      '<rect x="40" y="26" width="320" height="62" rx="14" fill="#fff"/><text x="200" y="70" text-anchor="middle" font-size="40" fill="#e0480e" style="' + F + '">x + 3 = 7</text>' +
+      '<rect x="130" y="100" width="140" height="180" rx="12" fill="#8a5a2b"/><rect x="144" y="114" width="112" height="152" rx="8" fill="#a8703a"/><g stroke="#7b4d20" stroke-width="4"><path d="M200 114V266M144 190H256"/></g>' +
+      '<circle cx="236" cy="196" r="9" fill="#ffd23f" stroke="#e0a100" stroke-width="3"/><circle cx="200" cy="170" r="22" fill="#ffd23f" stroke="#e0a100" stroke-width="4"/><circle cx="200" cy="166" r="6" fill="#26323a"/><path d="M200 168 L194 186 H206Z" fill="#26323a"/>' +
+      '<g transform="translate(300 220) rotate(-25)"><circle r="16" fill="#ffd23f" stroke="#e0a100" stroke-width="4"/><circle r="6" fill="#ff6a3d"/><rect x="14" y="-5" width="50" height="10" rx="4" fill="#ffd23f" stroke="#e0a100" stroke-width="3"/><rect x="46" y="4" width="8" height="14" rx="2" fill="#ffd23f" stroke="#e0a100" stroke-width="3"/></g>'),
+
+    'code-robot': scene('cr', '#7fd0ff', '#2b59d1',
+      '<g fill="#fff" fill-opacity=".25"><circle cx="40" cy="60" r="4"/><circle cx="360" cy="40" r="5"/><circle cx="330" cy="260" r="4"/><circle cx="60" cy="250" r="5"/></g>' +
+      '<g transform="translate(120 40)"><rect x="-6" y="38" width="12" height="0" /><rect x="-4" y="-2" width="8" height="30" fill="#cfd8dc"/><circle cy="-6" r="10" fill="#ff4d5e"/><rect x="-60" y="26" width="120" height="86" rx="22" fill="#e9f1f6" stroke="#9fb6c4" stroke-width="5"/><circle cx="-26" cy="66" r="14" fill="#2b59d1"/><circle cx="26" cy="66" r="14" fill="#2b59d1"/><circle cx="-22" cy="62" r="5" fill="#fff"/><circle cx="30" cy="62" r="5" fill="#fff"/><path d="M-20 92 Q0 104 20 92" stroke="#2b59d1" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-48" y="118" width="96" height="86" rx="16" fill="#cfe0ea" stroke="#9fb6c4" stroke-width="5"/><circle cx="0" cy="160" r="14" fill="#ffd23f"/><rect x="-78" y="126" width="26" height="60" rx="12" fill="#e9f1f6" stroke="#9fb6c4" stroke-width="5"/><rect x="52" y="126" width="26" height="60" rx="12" fill="#e9f1f6" stroke="#9fb6c4" stroke-width="5"/></g>' +
+      '<g><rect x="236" y="52" width="130" height="46" rx="12" fill="#ffd23f"/><path d="M256 75h28M272 63l12 12-12 12" stroke="#a86f00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="236" y="108" width="130" height="46" rx="12" fill="#4cc76a"/><path d="M256 131h28M272 119l12 12-12 12" stroke="#1f7a3a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="236" y="164" width="130" height="46" rx="12" fill="#ff4d9e"/><path d="M256 187a14 14 0 1 1 14 14" stroke="#a01a5c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M262 177l-8 10 12 2" stroke="#a01a5c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>')
+  };
+})();
+===========================================================

@@ -1,0 +1,7 @@
+.env
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+seed_users.php
+novaplay_progress.db

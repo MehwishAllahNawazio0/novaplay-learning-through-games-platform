@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Tutor | NovaPlay</title>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nv_library.css">
+<link rel="stylesheet" href="nv_discover.css">
+<link rel="stylesheet" href="nv_mobile.css">
+<link rel="stylesheet" href="ai-tutor.css"></head>
+<body>
+<main class="tut-app" id="tutApp">
+<div class="tut-mbar"><button class="tut-ib" id="tutMenu" aria-label="Open AI Tutor menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><b id="tutMTitle">Overview</b></div>
+<div class="tut-shell" id="tutShell">
+<aside class="tut-side" id="tutSide" aria-label="AI Tutor navigation">
+<div class="tut-brand"><span class="tut-logo"><i class="fa-solid fa-robot"></i></span><span class="tut-lbl"><b>AI Tutor</b><small>Nova</small></span><button class="tut-collapse" id="tutCollapse" aria-label="Collapse sidebar" title="Collapse"><i class="fa-solid fa-angles-left"></i></button></div>
+<nav id="tutNav" aria-label="AI Tutor sections">
+<button data-v="ovw" class="on"><i class="fa-solid fa-house"></i><span class="tut-lbl">Overview</span></button>
+<button data-v="modes"><i class="fa-solid fa-graduation-cap"></i><span class="tut-lbl">Learning Modes</span></button>
+<button data-v="chat"><i class="fa-solid fa-comments"></i><span class="tut-lbl">AI Chat</span></button>
+<button data-v="vision"><i class="fa-solid fa-image"></i><span class="tut-lbl">Image Understanding</span></button>
+<button data-v="voice"><i class="fa-solid fa-microphone-lines"></i><span class="tut-lbl">Voice Tutor</span></button>
+<button data-v="quiz"><i class="fa-solid fa-circle-question"></i><span class="tut-lbl">Quiz Generator</span></button>
+<button data-v="docs"><i class="fa-solid fa-file-lines"></i><span class="tut-lbl">Study Documents</span></button>
+<button data-v="path"><i class="fa-solid fa-route"></i><span class="tut-lbl">My Learning Path</span></button>
+<button data-v="progress"><i class="fa-solid fa-chart-line"></i><span class="tut-lbl">My Progress</span></button>
+<button data-v="res"><i class="fa-solid fa-gamepad"></i><span class="tut-lbl">Recommended Resources</span></button>
+<button data-v="hist"><i class="fa-solid fa-clock-rotate-left"></i><span class="tut-lbl">Chat History</span></button>
+</nav>
+<div class="tut-me"><span class="tut-lbl" id="tutMe"></span><button id="tutChangeGrade" class="tut-link tut-lbl">Change grade</button></div>
+</aside>
+<div class="tut-scrim" id="tutScrim" hidden></div>
+<section class="tut-main">
+<div class="tut-banner" id="tutBanner" hidden role="status"></div>
+
+<!-- 01 HERO -->
+<div class="tut-view" id="v-ovw">
+ <div class="tut-herobox">
+  <div class="tut-herotxt"><span class="tut-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> AI-powered</span>
+   <h1>Your AI Learning Space</h1><p class="tut-sub">Ask questions, upload pictures, speak with Nova, practise skills, and learn at your own pace.</p>
+   <p id="ovHello" class="tut-hello">Hello!</p>
+   <div class="tut-cta"><button class="tut-btn" data-go="chat"><i class="fa-solid fa-comments"></i> Start chatting</button><button class="tut-btn tut-ghost" data-go="vision"><i class="fa-solid fa-image"></i> Upload a picture</button><button class="tut-btn tut-ghost" data-go="quiz"><i class="fa-solid fa-circle-question"></i> Make a quiz</button></div></div>
+  <div class="tut-heroart" aria-hidden="true"><div class="tut-bot"><i class="fa-solid fa-robot"></i></div><span class="tut-spark s1"></span><span class="tut-spark s2"></span><span class="tut-spark s3"></span></div>
+ </div>
+ <div class="tut-tiles" role="list">
+  <button class="tut-tile" data-go="modes" role="listitem"><i class="fa-solid fa-graduation-cap"></i><b>Learning modes</b><small>Teach me, help me solve, ask anything</small></button>
+  <button class="tut-tile" data-go="docs" role="listitem"><i class="fa-solid fa-file-lines"></i><b>Study documents</b><small>Upload notes and ask about them</small></button>
+  <button class="tut-tile" data-go="path" role="listitem"><i class="fa-solid fa-route"></i><b>Learning path</b><small>Your next steps, from real results</small></button>
+  <button class="tut-tile" data-go="progress" role="listitem"><i class="fa-solid fa-chart-line"></i><b>My progress</b><small>Quizzes, scores and activity</small></button>
+ </div>
+ <div class="tut-grid"><div class="tut-card"><h3>My activity</h3><div id="ovStats" class="tut-stats"></div></div><div class="tut-card"><h3>Recent chats</h3><div id="ovRecent"></div></div></div>
+</div>
+
+<!-- 02 LEARNING MODES -->
+<div class="tut-view" id="v-modes" hidden><h1>Choose Your Learning Mode</h1><p class="tut-sub">Pick how Nova should help you. Your choice changes how Nova answers.</p><div class="tut-grid3" id="modeCards"></div></div>
+
+<!-- 03 WORKSPACE -->
+<div class="tut-view" id="v-chat" hidden><div class="tut-chatbox" id="tutChatbox">
+ <div class="tut-tools"><div class="tut-modes" id="tutModes" role="group" aria-label="Learning mode"><button data-m="teach">Teach Me</button><button data-m="solve">Help Me Solve</button><button data-m="ask">Ask Anything</button></div>
+  <label class="tut-sel"><span class="visually-hidden">Language</span><select id="tutLang" aria-label="Language"><option value="auto">Auto detect</option><option value="en">English</option><option value="ur">Urdu</option><option value="roman">Roman Urdu</option></select></label>
+  <label class="tut-sel"><span class="visually-hidden">Study document</span><select id="tutDoc" aria-label="Study document"><option value="">No document</option></select></label>
+  <button type="button" class="tut-vpill" id="tutAutoSpeak" aria-pressed="false" title="Automatically read Nova's answers aloud"><i class="fa-solid fa-volume-high"></i> Voice reply: Off</button>
+  <button class="tut-btn tut-sm" id="tutNew"><i class="fa-solid fa-plus"></i> New chat</button></div>
+ <div class="tut-msgs" id="tutMsgs" role="log" aria-live="polite"></div>
+ <div class="tut-att" id="tutAtt" hidden></div>
+ <form class="tut-comp" id="tutForm">
+  <input type="file" id="tutImgFile" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="visually-hidden">
+  <input type="file" id="tutChatDocFile" class="visually-hidden">
+  <button type="button" class="tut-mic" id="tutImgBtn" aria-label="Upload a picture" title="Upload picture"><i class="fa-solid fa-image"></i></button>
+  <button type="button" class="tut-mic" id="tutDocBtn" aria-label="Upload study document" title="Upload document"><i class="fa-solid fa-paperclip"></i></button>
+  <button type="button" class="tut-mic" id="tutMic" aria-label="Speak your question" title="Speak"><i class="fa-solid fa-microphone"></i></button>
+  <textarea id="tutInput" rows="1" maxlength="2000" placeholder="Type your question or upload a picture..." aria-label="Your question"></textarea>
+  <button class="tut-send" id="tutSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+ </form><div class="tut-hint" id="tutHint" role="status"></div></div></div>
+
+<!-- IMAGE UNDERSTANDING -->
+<div class="tut-view" id="v-vision" hidden><h1>Image Understanding</h1><p class="tut-sub">Upload a picture of a maths problem, science diagram, or worksheet. Nova looks at the actual picture and explains it step by step.</p>
+ <div class="tut-grid">
+  <div class="tut-card">
+   <h3>1. Choose or take a picture</h3>
+   <label class="tut-drop" id="visDrop" for="visFile"><i class="fa-solid fa-camera"></i><b>Upload picture or open camera</b><small>JPG, JPEG, PNG or WEBP • up to 4 MB</small><input type="file" id="visFile" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="visually-hidden"></label>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <label class="tut-btn tut-sm tut-ghost" for="visCam"><i class="fa-solid fa-camera-retro"></i> Use camera<input type="file" id="visCam" accept="image/jpeg,image/png,image/webp" capture="environment" class="visually-hidden"></label>
+    <button type="button" class="tut-btn tut-sm tut-del" id="visClear" hidden><i class="fa-solid fa-xmark"></i> Remove picture</button>
+   </div>
+   <div class="tut-visprev" id="visPrev" hidden><img id="visImg" alt="Selected picture preview"><small id="visMeta"></small></div>
+   <div class="tut-hint" id="visMsg" role="status"></div>
+  </div>
+  <div class="tut-card">
+   <h3>2. What would you like Nova to do?</h3>
+   <div class="tut-chips" id="visChips" style="margin-bottom:10px">
+    <button type="button" class="tut-chip" data-vp="Please read this maths problem and solve it step by step.">Solve maths step by step</button>
+    <button type="button" class="tut-chip" data-vp="Explain this science diagram and its parts simply.">Explain science diagram</button>
+    <button type="button" class="tut-chip" data-vp="Help me understand and complete this worksheet.">Help with worksheet</button>
+    <button type="button" class="tut-chip" data-vp="What is shown in this picture? Teach me about it.">Teach me what this is</button>
+   </div>
+   <label style="display:block;font-weight:600;font-size:.88rem;color:#cfe8ee;margin-bottom:6px" for="visPrompt">Your question about the picture (optional)</label>
+   <textarea id="visPrompt" class="tut-visarea" rows="3" maxlength="2000" placeholder="e.g. Can you explain what this diagram shows?"></textarea>
+   <div class="tut-cta" style="margin-top:12px"><button type="button" class="tut-btn" id="visGo"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyse with Nova</button></div>
+   <p class="tut-small" style="margin-top:10px">Your picture opens in AI Chat so you can ask follow-up questions like "What does this arrow mean?".</p>
+  </div>
+ </div>
+</div>
+
+<!-- VOICE TUTOR -->
+<div class="tut-view" id="v-voice" hidden><h1>Voice Tutor</h1><p class="tut-sub">Talk to Nova using your microphone and hear spoken answers (turn-based speech-to-text and text-to-speech).</p>
+ <div class="tut-grid">
+  <div class="tut-card tut-center">
+   <div class="tut-vcring" id="vcRing"><i class="fa-solid fa-microphone-lines"></i></div>
+   <h3 id="vcState">Ready to listen</h3>
+   <p id="vcSub" class="tut-small">Press Start Voice Conversation and grant microphone access to speak a question.</p>
+   <div class="tut-cta" style="justify-content:center;margin-top:8px">
+    <button type="button" class="tut-btn" id="vcStart"><i class="fa-solid fa-microphone"></i> Start voice conversation</button>
+    <button type="button" class="tut-btn tut-sm tut-ghost" id="vcOnce"><i class="fa-solid fa-comment-medical"></i> Ask one question</button>
+    <button type="button" class="tut-btn tut-danger" id="vcStop" hidden><i class="fa-solid fa-stop"></i> Stop voice session</button>
+   </div>
+   <label style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.88rem;color:#cfe8ee">
+    <span>Language:</span>
+    <select id="vcLang" style="height:36px;border-radius:10px;border:1.5px solid #cbd5e1;padding:0 10px;color:#0f172a;font-family:'Fredoka'"><option value="auto">Auto detect</option><option value="en">English</option><option value="ur">Urdu</option><option value="roman">Roman Urdu</option></select>
+   </label>
+   <p class="tut-small" id="vcCaps" style="margin-top:8px"></p>
+  </div>
+  <div class="tut-card">
+   <h3>Conversation transcript</h3>
+   <div class="tut-vctrans" id="vcTrans"><p class="tut-small">Your spoken question and Nova's answer will appear here, and Nova retains conversation context in AI Chat.</p></div>
+   <div class="tut-cta" style="margin-top:12px">
+    <button type="button" class="tut-btn tut-sm" id="vcPlay" disabled><i class="fa-solid fa-volume-high"></i> Replay answer</button>
+    <button type="button" class="tut-btn tut-sm tut-ghost" id="vcPause" disabled><i class="fa-solid fa-pause"></i> Pause / Resume</button>
+    <button type="button" class="tut-btn tut-sm tut-ghost" id="vcMute" disabled><i class="fa-solid fa-volume-xmark"></i> Stop audio</button>
+    <button type="button" class="tut-btn tut-sm tut-ghost" data-go="chat"><i class="fa-solid fa-comments"></i> Open in AI Chat</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- 04 QUIZ GENERATOR -->
+<div class="tut-view" id="v-quiz" hidden><h1>AI Quiz Generator</h1><p class="tut-sub">Nova creates a quiz, then your answers are checked and scored by the server.</p>
+ <div id="qzForm" class="tut-card"><form id="qzSetup" class="tut-form">
+  <label>Subject<select id="qzSubject"></select></label>
+  <label>Topic<input id="qzTopic" maxlength="80" placeholder="e.g. Addition, Water cycle, Nouns" required></label>
+  <label>Difficulty<select id="qzDiff"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+  <label>Questions<select id="qzCount"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
+  <label>Question type<select id="qzType"><option value="mixed">Mixed</option><option value="mcq">Multiple choice</option><option value="tf">True / False</option><option value="fill">Fill in the blank</option></select></label>
+  <label>Based on<select id="qzDoc"><option value="">Topic only</option></select></label>
+  <div class="tut-formact"><button class="tut-btn" id="qzGo" type="submit"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate quiz</button></div></form></div>
+ <div id="qzLoad" class="tut-card tut-center" hidden><div class="tut-spin" aria-hidden="true"></div><p>Nova is writing your quiz…</p></div>
+ <div id="qzPlay" hidden></div><div id="qzRes" hidden></div></div>
+
+<!-- STUDY DOCUMENTS -->
+<div class="tut-view" id="v-docs" hidden><h1>Study Documents</h1><p class="tut-sub" id="docSub">Upload your notes and ask Nova about them.</p>
+ <div class="tut-card"><label class="tut-drop" id="docDrop" for="docFile"><i class="fa-solid fa-cloud-arrow-up"></i><b>Choose a file</b><small id="docTypes"></small><input type="file" id="docFile" hidden></label><div class="tut-hint" id="docMsg" role="status"></div></div>
+ <div id="docList" style="margin-top:14px"></div></div>
+
+<!-- 05 LEARNING PATH -->
+<div class="tut-view" id="v-path" hidden><h1>My Learning Path</h1><p class="tut-sub">Built only from your real quiz results.</p><div id="pathBody"></div></div>
+
+<!-- 06 PROGRESS -->
+<div class="tut-view" id="v-progress" hidden><h1>My Learning Progress</h1><p class="tut-sub">Real numbers from your chats, quizzes and documents.</p><div id="pgBody"></div></div>
+
+<div class="tut-view" id="v-res" hidden><h1>Recommended Resources</h1><p class="tut-sub">Games and worksheets from NovaPlay.</p><div class="tut-grid3" id="resBody"></div></div>
+<div class="tut-view" id="v-hist" hidden><h1>Chat History</h1><p class="tut-sub">Open an old chat or delete it.</p><div id="histBody"></div></div>
+</section></div></main>
+<div class="tut-ov" id="tutGate" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
+    <div class="tut-modal"><h2 id="gTitle">Which grade are you in?</h2>
+        <p>Nova uses this to explain things at the right level. You don't need to type your full name.</p><label for="gGrade">Grade</label><select id="gGrade"><option value="">Choose your grade</option><option value="PreK">Pre-K</option><option value="K">Kindergarten</option><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option></select><label for="gName">First name (optional)</label><input id="gName" maxlength="30" placeholder="Optional"><div class="tut-err" id="gErr" role="alert"></div><button class="tut-btn" id="gGo">Start</button></div></div>
+<script src="nv_shell.js"></script>
+<script src="ai-tutor.js"></script>
+</body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E0680E">
+  <title>Tingly Bubble Shooter | NovaPlay</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nv_library.css">
+  <link rel="stylesheet" href="nv_discover.css">
+  <link rel="stylesheet" href="nv_mobile.css">
+  <link rel="stylesheet" href="tingly_bubble.css">
+</head>
+<body>
+
+<main class="tb-outer" id="tbApp" hidden>
+
+  <!-- Compact NOVAPLAY Utility Strip (Student + Sound + Settings + History + Restart) -->
+  <div class="tb-util-bar">
+    <span class="tb-student-pill" id="tbWho">Student</span>
+    <span class="tb-danger-pill" id="tbDangerChip" hidden><i class="fa-solid fa-triangle-exclamation"></i> Danger!</span>
+    <div class="tb-util-btns">
+      <button type="button" class="tb-u-btn" id="tbSwapBtn" title="Swap Current & Next Bubble (Space)"><i class="fa-solid fa-right-left"></i></button>
+      <button type="button" class="tb-u-btn" id="tbHistBtn" title="Score History"><i class="fa-solid fa-trophy"></i></button>
+      <button type="button" class="tb-u-btn" id="tbSetBtn" title="Settings & Help"><i class="fa-solid fa-gear"></i></button>
+      <button type="button" class="tb-u-btn" id="tbMuteBtn" title="Sound On/Off"><i class="fa-solid fa-volume-high"></i></button>
+      <button type="button" class="tb-u-btn" id="tbRestartBtn" title="Restart Game"><i class="fa-solid fa-arrows-rotate"></i></button>
+    </div>
+  </div>
+
+  <!-- POKI-STYLE TINGLY BUBBLE SHOOTER CABINET -->
+  <section class="tb-cabinet" aria-label="Tingly Bubble Shooter Arena">
+    <div class="tb-hills" aria-hidden="true"></div>
+
+    <div class="tb-cabinet-inner">
+      <!-- LEFT WHITE FROSTED PILL (Matches Reference Screenshot) -->
+      <aside class="tb-stat-pill" aria-label="Stage and Score">
+        <div class="tb-cloud-badge" aria-hidden="true"><i class="fa-solid fa-cloud"></i></div>
+        <div class="tb-stat-block">
+          <small>stage</small>
+          <strong id="tbStage">1</strong>
+        </div>
+        <hr>
+        <div class="tb-stat-block">
+          <small>score</small>
+          <strong id="tbScore">0</strong>
+          <em id="tbGain"></em>
+        </div>
+        <hr>
+        <div class="tb-stat-block">
+          <span class="tb-medal-ico" aria-hidden="true"><i class="fa-solid fa-medal"></i></span>
+          <small>high score</small>
+          <strong id="tbBest">0</strong>
+        </div>
+        <div class="tb-pill-bottom">
+          <button type="button" class="tb-pause-orb" id="tbPauseBtn" aria-label="Pause Game" title="Pause">
+            <i class="fa-solid fa-pause"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER EMERALD-FRAMED PLAYFIELD -->
+      <div class="tb-board-frame">
+        <div class="tb-ceiling-wave" aria-hidden="true"></div>
+        <canvas id="tbCanvas" width="440" height="580" aria-label="Bubble Shooter Playfield"></canvas>
+        <div class="tb-miss-bar" aria-label="Misses remaining before row drops">
+          <span id="tbMissDots"></span>
+        </div>
+        <div class="tb-toast" id="tbToast" hidden></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- PAUSE MODAL -->
+<div class="tb-ov" id="tbPauseOv" hidden>
+  <div class="tb-modal">
+    <h2>Game Paused</h2>
+    <p class="tb-note">Your bubbles and score are safely paused.</p>
+    <button type="button" class="tb-go" id="tbResumeBtn">RESUME</button>
+    <button type="button" class="tb-link" id="tbPauseRestartBtn">Restart Game</button>
+  </div>
+</div>
+
+<!-- SETTINGS & HELP MODAL -->
+<div class="tb-ov" id="tbSetOv" hidden>
+  <div class="tb-modal">
+    <h2>Settings &amp; Guide</h2>
+    <label><span>Sound effects</span><input type="checkbox" id="tbSfx"></label>
+    <label><span>Background music</span><input type="checkbox" id="tbMus"></label>
+    <label><span>Volume</span><input type="range" id="tbVol" min="0" max="1" step=".05"></label>
+    <label><span>Colorblind symbols</span><input type="checkbox" id="tbSym"></label>
+    <label><span>Reduce motion</span><input type="checkbox" id="tbRm"></label>
+    <h3>How to play</h3>
+    <p>Move your mouse or drag your finger to aim the bubble launcher, then click or release to shoot. Match <strong>3 or more</strong> bubbles of the same color to pop them! Bounce shots off side walls, drop floating clusters for bonus points, and clear all bubbles before they reach the dashed line. Missing 5 shots drops a new row from the top. (Press <strong>Space</strong> to swap bubbles, <strong>P</strong> to pause.)</p>
+    <button type="button" class="tb-go" id="tbSetClose">DONE</button>
+  </div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div class="tb-ov" id="tbHistOv" hidden>
+  <div class="tb-modal tb-wide">
+    <h2>Score History</h2>
+    <p class="tb-note" id="tbHistBestNote"></p>
+    <div class="tb-hist" id="tbHistList"></div>
+    <button type="button" class="tb-go" id="tbHistClose">CLOSE</button>
+  </div>
+</div>
+
+<!-- STAGE CLEARED MODAL -->
+<div class="tb-ov" id="tbLvlOv" hidden>
+  <div class="tb-modal">
+    <h2>Stage Cleared! 🎉</h2>
+    <p class="tb-note" id="tbLvlNote"></p>
+    <button type="button" class="tb-go" id="tbNextLvlBtn">NEXT STAGE</button>
+  </div>
+</div>
+
+<!-- GAME OVER MODAL -->
+<div class="tb-ov" id="tbOverOv" hidden>
+  <div class="tb-modal">
+    <h2 id="tbOverTitle">Game Over!</h2>
+    <div class="tb-res" id="tbResGrid"></div>
+    <p class="tb-note" id="tbSaveNote"></p>
+    <button type="button" class="tb-go" id="tbPlayAgainBtn">PLAY AGAIN</button>
+    <a class="tb-link" href="nv_sections.html#games">Return to Games</a>
+  </div>
+</div>
+
+<script src="nv_shell.js"></script>
+<script src="nv_welcome.js"></script>
+<script src="tingly-engine.js"></script>
+<script src="tingly_bubble.js"></script>
+</body>
+</html>

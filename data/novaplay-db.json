@@ -1,0 +1,47 @@
+{
+  "conversations": [
+    {
+      "id": "conv_mxxklluj_jle0n",
+      "studentKey": "mehwish_allah_nawazio_allah_nawazio_7",
+      "studentName": "MEHWISH ALLAH NAWAZIO ALLAH NAWAZIO",
+      "grade": "Grade 3",
+      "subject": "Math",
+      "mode": "teach",
+      "title": "hello",
+      "createdAt": "2026-12-21T17:50:11.419Z",
+      "updatedAt": "2026-12-21T17:50:11.427Z"
+    },
+    {
+      "id": "conv_mxxkv5ms_x48zl",
+      "studentKey": "mehwish_allah_nawazio_allah_nawazio_7",
+      "studentName": "MEHWISH ALLAH NAWAZIO ALLAH NAWAZIO",
+      "grade": "Grade 3",
+      "subject": "Math",
+      "mode": "teach",
+      "title": "he",
+      "createdAt": "2026-12-21T17:57:36.963Z",
+      "updatedAt": "2026-12-21T17:57:36.973Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg_mxxkllur_u7sy1",
+      "conversationId": "conv_mxxklluj_jle0n",
+      "role": "user",
+      "content": "hello",
+      "language": "auto",
+      "createdAt": "2026-12-21T17:50:11.427Z"
+    },
+    {
+      "id": "msg_mxxkv5n1_tln8e",
+      "conversationId": "conv_mxxkv5ms_x48zl",
+      "role": "user",
+      "content": "he",
+      "language": "auto",
+      "createdAt": "2026-12-21T17:57:36.973Z"
+    }
+  ],
+  "quizzes": [],
+  "quizAttempts": [],
+  "gameResults": []
+}

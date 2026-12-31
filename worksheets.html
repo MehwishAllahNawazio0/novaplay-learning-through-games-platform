@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E0680E">
+  <title>NovaPlay | Worksheets Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nv_library.css">
+  <link rel="stylesheet" href="nv_discover.css">
+  <link rel="stylesheet" href="nv_mobile.css">
+  <link rel="stylesheet" href="worksheets.css">
+
+  <style id="space-bg-styles">
+.space-bg {
+  --scale: 1;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(0, 112, 101, 0.1), transparent 55%),
+    linear-gradient(160deg, #001e26 0%, #001724 100%);
+}
+.space-bg > div { position: absolute; inset: 0; }
+.pill { position: absolute; border-radius: 999px; background: linear-gradient(90deg, rgba(20, 184, 166, 0.06), rgba(34, 211, 238, 0.025)); filter: blur(3px); opacity: 0.8; }
+.bars { position: absolute; display: flex; flex-direction: column; gap: calc(10px * var(--scale)); }
+.bars--right { right: -24px; align-items: flex-end; }
+.bars--left  { left: -24px;  align-items: flex-start; }
+.bar { width: calc(var(--w) * var(--scale)); height: calc(17px * var(--scale)); border-radius: calc(7px * var(--scale)); background: linear-gradient(90deg, rgba(0, 10, 15, 0.3), rgba(0, 10, 15, 0.12)); filter: blur(0.6px); }
+.dot { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); box-shadow: 0 0 calc(var(--s) * 3) var(--c); opacity: var(--o); animation: space-fade var(--d) ease-in-out var(--delay) infinite; }
+.star { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity: var(--o-max); animation: space-twinkle var(--d) ease-in-out var(--delay) infinite; }
+.star::after { content: ''; position: absolute; inset: 0; background: var(--c); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.star::before { content: ''; position: absolute; inset: -90%; border-radius: 50%; background: radial-gradient(circle, var(--c) 0%, transparent 62%); opacity: 0.16; }
+.star--glow::before { animation: space-glow calc(var(--d) * 1.3) ease-in-out var(--delay) infinite; }
+.planet { --d: calc(var(--size) * var(--scale)); position: absolute; top: var(--y); left: clamp(calc(var(--d) * 0.5), var(--x), calc(100% - var(--d) * 1.5)); width: var(--d); height: var(--d); will-change: translate, rotate; animation: space-float var(--float) ease-in-out var(--delay) infinite alternate, space-sway var(--sway) ease-in-out var(--delay) infinite alternate; }
+.planet__body { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 50%; background-color: var(--c2); box-shadow: 0 0 calc(var(--d) * 0.4) var(--glow); }
+.planet__surface { position: absolute; top: 0; left: 0; width: 200%; height: 100%; background-size: 50% 100%; background-repeat: repeat-x; animation: space-spin var(--spin) linear infinite; will-change: translate; }
+.planet__body::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: 50%; background: radial-gradient(circle at 30% 27%, rgba(255, 255, 255, 0.28), transparent 42%), radial-gradient(circle at 72% 78%, rgba(0, 18, 24, 0.55), transparent 66%); box-shadow: inset calc(var(--d) * -0.08) calc(var(--d) * -0.1) calc(var(--d) * 0.2) rgba(0, 20, 26, 0.45); }
+.planet--craters .planet__surface { background-image: radial-gradient(circle at 20% 28%, var(--c3) 0 8%, transparent 9%), radial-gradient(circle at 54% 64%, var(--c3) 0 11%, transparent 12%), radial-gradient(circle at 80% 26%, var(--c3) 0 6%, transparent 7%), radial-gradient(circle at 30% 80%, var(--c3) 0 5%, transparent 6%), radial-gradient(circle at 88% 74%, var(--c3) 0 6%, transparent 7%), radial-gradient(ellipse 40% 30% at 45% 40%, var(--c1), transparent 100%); }
+.planet--banded .planet__surface { background-image: radial-gradient(ellipse 16% 7% at 62% 62%, var(--c3) 0 70%, transparent 100%), linear-gradient(180deg, transparent 0 8%, var(--c1) 8% 14%, transparent 14% 30%, var(--c3) 30% 36%, transparent 36% 52%, var(--c1) 52% 60%, transparent 60% 74%, var(--c3) 74% 82%, transparent 82%); }
+.planet--plain .planet__surface { background-image: radial-gradient(ellipse 34% 20% at 30% 32%, var(--c1) 0 60%, transparent 100%), radial-gradient(ellipse 28% 22% at 72% 64%, var(--c3) 0 60%, transparent 100%), radial-gradient(ellipse 22% 14% at 50% 82%, var(--c1) 0 60%, transparent 100%); }
+.planet--cap .planet__body::before { content: ''; position: absolute; inset: 0; z-index: 2; background: radial-gradient(ellipse 70% 30% at 50% 0%, rgba(228, 255, 252, 0.85) 0 70%, transparent 100%); }
+.planet__ring { position: absolute; top: 31%; bottom: 31%; left: -45%; right: -45%; border: calc(var(--d) * 0.06) solid var(--ring); border-radius: 50%; opacity: 0.85; rotate: var(--tilt); }
+.planet__ring--back { z-index: 0; clip-path: inset(0 0 50% 0); }
+.planet__ring--front { z-index: 2; clip-path: inset(50% 0 0 0); }
+@keyframes space-float { from { translate: 0 calc(var(--amp) * -1); } to { translate: 0 var(--amp); } }
+@keyframes space-sway { from { rotate: calc(var(--sway-deg) * -1); } to { rotate: var(--sway-deg); } }
+@keyframes space-spin { to { translate: -50% 0; } }
+@keyframes space-twinkle { 0%, 100% { opacity: var(--o-min); scale: 0.7; } 50% { opacity: var(--o-max); scale: 1.1; } }
+@keyframes space-fade { 0%, 100% { opacity: calc(var(--o) * 0.3); } 50% { opacity: var(--o); } }
+@keyframes space-glow { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.5; } }
+@media (max-width: 1024px) { .space-bg { --scale: 0.9; } }
+@media (max-width: 640px) {
+  .space-bg { --scale: 0.72; }
+  .planet--hide-sm { display: none; }
+  .space-bg__dots .dot:nth-child(n + 29) { display: none; }
+  .space-bg__stars .star:nth-child(n + 11) { display: none; }
+  .pill:nth-child(n + 4) { display: none; }
+  .bars--hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .space-bg *, .space-bg *::before, .space-bg *::after { animation: none !important; } }
+html { background: #001e26 !important; }
+body { background: transparent !important; background-image: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- GLOBAL SPACE BACKGROUND -->
+  <div class="space-bg" aria-hidden="true">
+    <div class="space-bg__bars">
+      <div class="bars bars--right" style="top:13%"><span class="bar" style="--w:70px"></span><span class="bar" style="--w:140px"></span><span class="bar" style="--w:100px"></span><span class="bar" style="--w:170px"></span><span class="bar" style="--w:120px"></span><span class="bar" style="--w:90px"></span></div>
+      <div class="bars bars--left bars--hide-sm" style="top:56%"><span class="bar" style="--w:150px"></span><span class="bar" style="--w:100px"></span><span class="bar" style="--w:190px"></span><span class="bar" style="--w:120px"></span><span class="bar" style="--w:80px"></span></div>
+      <div class="bars bars--right bars--hide-sm" style="top:74%"><span class="bar" style="--w:130px"></span><span class="bar" style="--w:190px"></span><span class="bar" style="--w:110px"></span><span class="bar" style="--w:160px"></span></div>
+    </div>
+    <div class="space-bg__pills"><span class="pill" style="left:6%;top:18%;width:190px;height:20px"></span><span class="pill" style="left:62%;top:11%;width:240px;height:24px"></span><span class="pill" style="left:74%;top:44%;width:170px;height:18px"></span><span class="pill" style="left:12%;top:52%;width:220px;height:22px"></span><span class="pill" style="left:38%;top:74%;width:260px;height:26px"></span><span class="pill" style="left:70%;top:86%;width:180px;height:20px"></span></div>
+    <div class="space-bg__dots"><span class="dot" style="left:13.44%;top:83.43%;--s:2.08px;--c:#ffb703;--o:0.79;--d:8.5s;--delay:-1.4s"></span><span class="dot" style="left:4.21%;top:67.8%;--s:2.04px;--c:#22d3ee;--o:0.67;--d:9.6s;--delay:-8.8s"></span><span class="dot" style="left:85.75%;top:85.88%;--s:1.69px;--c:#5eead4;--o:0.75;--d:8s;--delay:-6.6s"></span><span class="dot" style="left:39.67%;top:28.73%;--s:1.07px;--c:#19e3cf;--o:0.68;--d:9.2s;--delay:-9.3s"></span><span class="dot" style="left:85.36%;top:18.55%;--s:2.16px;--c:#19e3cf;--o:0.89;--d:9.2s;--delay:-1.4s"></span><span class="dot" style="left:48.79%;top:75.98%;--s:1.97px;--c:#19e3cf;--o:0.72;--d:5.4s;--delay:-4s"></span><span class="dot" style="left:94%;top:51.31%;--s:1.19px;--c:#ffc933;--o:0.74;--d:7.2s;--delay:-5.5s"></span><span class="dot" style="left:74.11%;top:44.53%;--s:2.48px;--c:#2ee6d6;--o:0.77;--d:5.3s;--delay:-1.7s"></span><span class="dot" style="left:24.94%;top:11.76%;--s:1.61px;--c:#22d3ee;--o:0.86;--d:9.4s;--delay:-8.9s"></span><span class="dot" style="left:19.36%;top:71.18%;--s:2.28px;--c:#ffc83d;--o:0.52;--d:9.1s;--delay:-9.2s"></span><span class="dot" style="left:79.2%;top:65.34%;--s:2.49px;--c:#5eead4;--o:0.75;--d:9.4s;--delay:-8.7s"></span><span class="dot" style="left:46.29%;top:1.82%;--s:1.97px;--c:#5eead4;--o:0.59;--d:8.5s;--delay:-2.1s"></span></div>
+    <div class="space-bg__stars"><span class="star star--glow" style="left:78.84%;top:75.59%;--s:11.9px;--c:#ffd54a;--o-min:0.18;--o-max:0.73;--d:6.4s;--delay:-5s"></span><span class="star" style="left:74.91%;top:49.99%;--s:11.9px;--c:#ffc933;--o-min:0.22;--o-max:0.85;--d:5.7s;--delay:-6.4s"></span><span class="star" style="left:71.41%;top:82.02%;--s:10.5px;--c:#ffc83d;--o-min:0.3;--o-max:0.88;--d:4.8s;--delay:-6.7s"></span><span class="star" style="left:40.14%;top:25.79%;--s:8.5px;--c:#ffc83d;--o-min:0.28;--o-max:0.87;--d:6.7s;--delay:-1s"></span><span class="star star--glow" style="left:14.2%;top:50.29%;--s:12.5px;--c:#ffb703;--o-min:0.17;--o-max:0.76;--d:6.6s;--delay:-0.2s"></span><span class="star" style="left:58.28%;top:24.76%;--s:11.7px;--c:#2ee6d6;--o-min:0.24;--o-max:0.77;--d:3.6s;--delay:-6.1s"></span><span class="star star--glow" style="left:67.91%;top:72.63%;--s:11.2px;--c:#2ee6d6;--o-min:0.23;--o-max:0.96;--d:7.2s;--delay:-5.8s"></span><span class="star star--glow" style="left:52.58%;top:4.19%;--s:12px;--c:#67e8f9;--o-min:0.21;--o-max:0.82;--d:5.8s;--delay:-0.3s"></span></div>
+    <div class="space-bg__planets"><div class="planet planet--craters planet--cap" style="--x:6%;--y:12%;--size:76px;--c1:#1fb2ba;--c2:#10808a;--c3:#0a5560;--glow:rgba(34, 211, 238, 0.35);--float:11s;--amp:10px;--sway:15s;--sway-deg:4deg;--spin:90s;--delay:-0s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--banded" style="--x:84%;--y:16%;--size:56px;--c1:#f6e3b4;--c2:#d9b878;--c3:#b08a4f;--glow:rgba(255, 200, 90, 0.28);--float:9s;--amp:9px;--sway:13s;--sway-deg:5deg;--spin:80s;--delay:-2s;--ring:#e9d3a0;--tilt:-18deg"><span class="planet__ring planet__ring--back"></span><div class="planet__body"><div class="planet__surface"></div></div><span class="planet__ring planet__ring--front"></span></div><div class="planet planet--craters" style="--x:92%;--y:44%;--size:30px;--c1:#e07b39;--c2:#c1440e;--c3:#7d2a08;--glow:rgba(255, 110, 60, 0.3);--float:8s;--amp:6px;--sway:12s;--sway-deg:4deg;--spin:75s;--delay:-3s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--banded" style="--x:4%;--y:62%;--size:68px;--c1:#f4e1c0;--c2:#d8a468;--c3:#a8562c;--glow:rgba(255, 170, 90, 0.28);--float:13s;--amp:12px;--sway:18s;--sway-deg:3deg;--spin:100s;--delay:-5s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--plain" style="--x:88%;--y:70%;--size:38px;--c1:#3fae55;--c2:#1d70c2;--c3:#e8f6ff;--glow:rgba(90, 170, 255, 0.3);--float:7.5s;--amp:7px;--sway:11s;--sway-deg:5deg;--spin:60s;--delay:-1s"><div class="planet__body"><div class="planet__surface"></div></div></div></div>
+  </div>
+  <!-- WORKSHEETS MAIN -->
+  <main class="nv-ws nv-ws--games-layout" id="worksheets-page">
+    <div class="nv-ws-page-layout">
+      <button type="button" class="nv-ws-filter-backdrop" id="wsFilterBackdrop" aria-label="Close filters"></button>
+      <aside class="nv-ws-filters" id="wsFilters" aria-label="Worksheet filters">
+        <div class="nv-ws-mobile-filter-head"><strong>Worksheet Filters</strong><button type="button" id="wsCloseFilters" aria-label="Close filters">×</button></div>
+
+        <section class="nv-ws-panel">
+          <div class="nv-ws-subject-list" role="group" aria-label="Filter by subject">
+            <button type="button" class="nv-ws-subject-btn is-active" data-ws-subject="all"><span>✦</span> All Subjects</button>
+            <button type="button" class="nv-ws-subject-btn" data-ws-subject="Maths"><span>➗</span> Maths</button>
+            <button type="button" class="nv-ws-subject-btn" data-ws-subject="English"><span>📚</span> English</button>
+            <button type="button" class="nv-ws-subject-btn" data-ws-subject="Science"><span>🔬</span> Science</button>
+            <button type="button" class="nv-ws-subject-btn" data-ws-subject="Urdu"><span>✍️</span> Urdu</button>
+            <button type="button" class="nv-ws-subject-btn" data-ws-subject="Islamiat"><span>🕌</span> Islamiat</button>
+            <button type="button" class="nv-ws-subject-btn" data-ws-subject="Drawing & Art"><span>🎨</span> Drawing &amp; Art</button>
+          </div>
+        </section>
+
+        <section class="nv-ws-panel">
+          <h3 class="nv-ws-panel-title">GRADE LEVEL</h3>
+          <button type="button" class="nv-ws-grade-all is-active" data-ws-class="all">All Classes</button>
+          <div class="nv-ws-grade-grid" role="group" aria-label="Filter by class">
+            <button type="button" class="nv-ws-grade-btn grade-tone-1" data-ws-class="1"><span>CLASS</span><strong>1</strong></button>
+            <button type="button" class="nv-ws-grade-btn grade-tone-2" data-ws-class="2"><span>CLASS</span><strong>2</strong></button>
+            <button type="button" class="nv-ws-grade-btn grade-tone-3" data-ws-class="3"><span>CLASS</span><strong>3</strong></button>
+            <button type="button" class="nv-ws-grade-btn grade-tone-4" data-ws-class="4"><span>CLASS</span><strong>4</strong></button>
+            <button type="button" class="nv-ws-grade-btn grade-tone-5" data-ws-class="5"><span>CLASS</span><strong>5</strong></button>
+            <button type="button" class="nv-ws-grade-btn grade-tone-6" data-ws-class="6"><span>CLASS</span><strong>6</strong></button>
+            <button type="button" class="nv-ws-grade-btn grade-tone-7" data-ws-class="7"><span>CLASS</span><strong>7</strong></button>
+          </div>
+        </section>
+
+        <section class="nv-ws-panel">
+          <h3 class="nv-ws-panel-title">WORKSHEET TYPE</h3>
+          <select id="wsTypeFilter" aria-label="Worksheet type">
+            <option value="all">All Types</option>
+            <option value="Printable">Printable (Drawing &amp; Art / Print)</option>
+            <option value="Interactive">Interactive (Auto-Checked)</option>
+          </select>
+
+          <h3 class="nv-ws-panel-title" style="margin-top:12px;">DIFFICULTY</h3>
+          <select id="wsDifficultyFilter" aria-label="Difficulty level">
+            <option value="all">All Levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+
+          <div class="nv-ws-filter-note">Little steps every day lead to big discoveries!</div>
+        </section>
+
+        <select id="wsClassFilter" class="nv-ws-visually-hidden" aria-hidden="true" tabindex="-1">
+          <option value="all">All Classes</option>
+          <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+          <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option>
+        </select>
+        <select id="wsSubjectFilter" class="nv-ws-visually-hidden" aria-hidden="true" tabindex="-1">
+          <option value="all">All Subjects</option>
+          <option>Maths</option><option>English</option><option>Science</option>
+          <option>Urdu</option><option>Islamiat</option><option>Drawing &amp; Art</option>
+        </select>
+      </aside>
+
+      <div class="nv-ws-main-column">
+        <button class="nv-ws-mobile-filter" id="wsMobileFilter" type="button" aria-expanded="false">☷ Filters</button>
+        <section class="nv-ws-banner" aria-label="NovaPlay worksheet banner">
+          <div class="nv-ws-banner-copy">
+            <span class="nv-ws-eyebrow">✦ LEARN • PRACTISE • SHINE</span>
+            <h1>Worksheets, Educational Games, Printables &amp; Activities</h1>
+            <p>Choose your class, explore a subject and make learning fun every day!</p>
+            <form class="nv-ws-hero-search" id="wsHeroSearch">
+              <input id="wsHeroInput" type="search" aria-label="Search worksheets" placeholder="Search worksheets by name, topic or subject...">
+              <button aria-label="Search worksheets"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+          </div>
+          <div class="nv-ws-banner-art">
+            <img src="assets/worksheet-books-transparent.png" alt="Stack of books and a pencil holder" onerror="this.style.display='none'">
+            <span class="nv-ws-banner-art-fallback" aria-hidden="true">📚 ✨ 🪐</span>
+          </div>
+        </section>
+
+        <section class="nv-ws-library">
+          <div class="nv-ws-results-top">
+            <div>
+              <span class="nv-ws-eyebrow">THE WORKSHEET GALAXY</span>
+              <h2 id="wsLibraryTitle">Find Your Worksheet</h2>
+              <p id="wsResultCount" aria-live="polite">Showing 84 worksheets</p>
+              <div id="wsActiveFilters" class="nv-ws-active-filters"></div>
+            </div>
+            <div class="nv-ws-sort-wrap">
+              <span class="nv-ws-total"><strong id="wsTotalCount">84</strong> worksheets</span>
+              <label class="nv-ws-sort">Sort by
+                <select id="wsSort">
+                  <option value="popular">Recommended</option>
+                  <option value="title">Name A–Z</option>
+                  <option value="time">Quickest first</option>
+                  <option value="difficulty">Difficulty</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="nv-ws-grid" id="wsGrid"></div>
+          <div class="nv-ws-empty" id="wsEmpty" hidden>
+            <span>🪐</span><h3>No worksheets found</h3><p>Try another search or clear your filters.</p>
+            <button type="button" id="wsEmptyClear">Clear filters</button>
+          </div>
+          <nav class="nv-ws-pagination" id="wsPagination" aria-label="Worksheet pages">
+            <button type="button" id="wsPrev" aria-label="Previous page">‹</button>
+            <span id="wsPageInfo">Page 1 of 6</span>
+            <button type="button" id="wsNext" aria-label="Next page">›</button>
+          </nav>
+        </section>
+
+        <!-- CHOOSE YOUR LEARNING ZONE (Exact 6 Curriculum Subjects) -->
+        <section class="nv-ws-categories">
+          <div class="nv-ws-section-heading">
+            <div>
+              <span class="nv-ws-eyebrow">EXPLORE BY SUBJECT</span>
+              <h2>Choose Your Learning Zone</h2>
+              <p>Activities designed for Classes 1–7.</p>
+            </div>
+          </div>
+          <div class="nv-ws-category-grid">
+            <button type="button" data-subject="Maths" class="nv-ws-category nv-ws-category--math"><span>➗</span><b>Maths</b><small>Numbers, shapes &amp; problem solving</small></button>
+            <button type="button" data-subject="English" class="nv-ws-category nv-ws-category--english"><span>📚</span><b>English</b><small>Reading, grammar &amp; vocabulary</small></button>
+            <button type="button" data-subject="Science" class="nv-ws-category nv-ws-category--science"><span>🔬</span><b>Science</b><small>Discover the world around you</small></button>
+            <button type="button" data-subject="Urdu" class="nv-ws-category nv-ws-category--gk"><span>✍️</span><b>Urdu</b><small>حروف، قواعد اور تخلیقی تحریر</small></button>
+            <button type="button" data-subject="Islamiat" class="nv-ws-category nv-ws-category--english"><span>🕌</span><b>Islamiat</b><small>عقائد، عبادات اور سیرتِ طیبہ</small></button>
+            <button type="button" data-subject="Drawing & Art" class="nv-ws-category nv-ws-category--math"><span>🎨</span><b>Drawing &amp; Art</b><small>Drawing, colour &amp; design</small></button>
+          </div>
+        </section>
+
+        <section class="nv-ws-create">
+          <div>
+            <span class="nv-ws-eyebrow">YOUR IDEAS, YOUR WORKSHEET</span>
+            <h2>Create Your Own Worksheet</h2>
+            <p>Choose a topic and make a quick practice sheet for your class.</p>
+          </div>
+          <button type="button" id="wsCreateOpen">✨ Create worksheet</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- STUDENT START MODAL (Header image path in worksheets.css: assets/worksheet-form-header.png) -->
+  <div class="nv-ws-modal" id="wsStudentModal" aria-hidden="true">
+    <div class="nv-ws-modal__backdrop" data-close="student"></div>
+    <section class="nv-ws-dialog" role="dialog" aria-modal="true" aria-labelledby="wsStudentTitle">
+      <button class="nv-ws-modal-close" data-close="student" aria-label="Close">×</button>
+<div class="nv-ws-form-banner">
+  <img src="./public/images/games/header.png" alt="NovaPlay Little Learners" style="width:100%;height:100%;object-fit:contain;display:block;">
+</div>      
+      <h2 id="wsStudentTitle">Let's Get Started!</h2>
+      <p>Tell us a little about yourself before you begin.</p>
+      <form id="wsStudentForm">
+        <label for="wsStudentName">Student name</label>
+        <input id="wsStudentName" required maxlength="50" placeholder="Enter your name">
+        <label for="wsStudentSubject">Subject</label>
+        <select id="wsStudentSubject" required></select>
+        <label for="wsStudentClass">Class</label>
+        <select id="wsStudentClass" required></select>
+        <p class="nv-ws-form-error" id="wsStudentError" role="alert"></p>
+        <button class="nv-ws-primary">Start Learning →</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- PREVIEW MODAL -->
+  <div class="nv-ws-modal" id="wsPreviewModal" aria-hidden="true">
+    <div class="nv-ws-modal__backdrop" data-close="preview"></div>
+    <section class="nv-ws-dialog nv-ws-dialog--wide" role="dialog" aria-modal="true" aria-labelledby="wsPreviewTitle">
+      <button class="nv-ws-modal-close" data-close="preview" aria-label="Close">×</button>
+      <div id="wsPreviewContent"></div>
+    </section>
+  </div>
+
+  <!-- CREATE YOUR OWN WORKSHEET MODAL -->
+  <div class="nv-ws-modal" id="wsCreateModal" aria-hidden="true">
+    <div class="nv-ws-modal__backdrop" data-close="create"></div>
+    <section class="nv-ws-dialog" role="dialog" aria-modal="true" aria-labelledby="wsCreateTitle">
+      <button class="nv-ws-modal-close" data-close="create" aria-label="Close">×</button>
+      <span class="nv-ws-modal-icon">✨</span>
+      <h2 id="wsCreateTitle">Create Your Own Worksheet</h2>
+      <form id="wsCreateForm">
+        <label for="wsCreateSubject">Subject</label>
+        <select id="wsCreateSubject">
+          <option>Maths</option>
+          <option>English</option>
+          <option>Science</option>
+          <option>Urdu</option>
+          <option>Islamiat</option>
+          <option>Drawing &amp; Art</option>
+        </select>
+        <label for="wsCreateClass">Class</label>
+        <select id="wsCreateClass">
+          <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+          <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option>
+        </select>
+        <label for="wsCreateTopic">Topic</label>
+        <input id="wsCreateTopic" required maxlength="70" placeholder="e.g. Fractions, Plants, Nouns">
+        <label for="wsCreateDifficulty">Difficulty</label>
+        <select id="wsCreateDifficulty">
+          <option>Easy</option><option>Medium</option><option>Hard</option>
+        </select>
+        <label for="wsCreateCount">Number of questions</label>
+        <select id="wsCreateCount">
+          <option value="5">5</option><option value="8">8</option><option value="10">10</option>
+        </select>
+        <button class="nv-ws-primary" type="submit">Generate practice sheet</button>
+      </form>
+    </section>
+  </div>
+
+  <div hidden aria-hidden="true">
+  <div id="gamesGrid"></div>
+  <p id="ngNote"></p>
+  <div id="gradeBadges"></div>
+  <p id="ngPrintNote"></p>
+</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    window.NovaData = window.NovaData || { games: [] };
+  </script>
+  <script src="script.js"></script>
+  <script src="worksheets-data.js"></script>
+  <script src="worksheets.js"></script>
+  <script src="nv_shell.js"></script>
+
+</body>
+</html>

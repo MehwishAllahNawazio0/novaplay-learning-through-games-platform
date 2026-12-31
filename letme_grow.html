@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E0680E">
+  <title>Let Me Grow | NovaPlay</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nv_library.css">
+  <link rel="stylesheet" href="nv_discover.css">
+  <link rel="stylesheet" href="nv_mobile.css">
+  <link rel="stylesheet" href="letme_grow.css">
+</head>
+<body>
+
+<main class="lmg-outer" id="lmgApp" hidden>
+
+  <!-- Compact NOVAPLAY Status Strip -->
+  <div class="lmg-strip">
+    <span class="lmg-student-pill" id="lmgWho">Student</span>
+    <span class="lmg-lvl-pill" id="lmgLvlLabel">Level 1 / 8</span>
+    <span class="lmg-flower-pill" id="lmgFlowerProg">🌼 0 / 2</span>
+    <div class="lmg-strip-btns">
+      <button type="button" class="lmg-hint-btn" id="lmgHintBtn" title="Show Next Move Hint"><i class="fa-solid fa-lightbulb"></i> Hint</button>
+      <button type="button" class="lmg-s-btn" id="lmgPauseBtn" title="Pause"><i class="fa-solid fa-pause"></i></button>
+      <button type="button" class="lmg-s-btn" id="lmgMuteBtn" title="Sound On/Off"><i class="fa-solid fa-volume-high"></i></button>
+      <button type="button" class="lmg-s-btn" id="lmgSetBtn" title="Settings & Help"><i class="fa-solid fa-gear"></i></button>
+      <button type="button" class="lmg-s-btn" id="lmgHistBtn" title="Progress History"><i class="fa-solid fa-trophy"></i></button>
+    </div>
+  </div>
+
+  <!-- GARDEN PUZZLE CABINET -->
+  <section class="lmg-cabinet" aria-label="Let Me Grow Garden Board">
+
+    <!-- Top-Right Floating HUD Pill -->
+    <div class="lmg-hud-pill">
+      <div class="lmg-sand-inv" title="Sand blocks in your bag (click empty grass to place)">
+        <span class="lmg-sand-chip" aria-hidden="true"></span>
+        <b id="lmgSandCount">0</b>
+      </div>
+      <button type="button" class="lmg-gold-btn" id="lmgUndoBtn" aria-label="Undo move" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+      <button type="button" class="lmg-gold-btn" id="lmgRetryBtn" aria-label="Restart level" title="Restart"><i class="fa-solid fa-arrows-rotate"></i></button>
+      <button type="button" class="lmg-gold-btn" id="lmgLevelsBtn" aria-label="Level select" title="Levels"><i class="fa-solid fa-table-cells-large"></i></button>
+    </div>
+
+    <!-- Interactive Garden Canvas -->
+    <div class="lmg-board-wrap">
+      <canvas id="lmgCanvas" width="490" height="630" aria-label="Garden Puzzle Grid"></canvas>
+      <div class="lmg-guide-banner" id="lmgGuide" hidden>
+        <i class="fa-solid fa-hand-pointer"></i> <span id="lmgGuideText"></span>
+      </div>
+    </div>
+
+    <!-- SCALLOPED GRASS "LEVEL COMPLETE!" RIBBON OVERLAY -->
+    <div class="lmg-win-overlay" id="lmgWinOv" hidden>
+      <div class="lmg-ribbon">
+        <h2>LEVEL COMPLETE!</h2>
+        <p id="lmgWinSub">All flowers watered &amp; gnomes stayed dry!</p>
+      </div>
+      <div class="lmg-win-actions">
+        <button type="button" class="lmg-gold-btn lmg-gold-lg" id="lmgWinLevels" aria-label="Levels"><i class="fa-solid fa-table-cells-large"></i></button>
+        <button type="button" class="lmg-gold-btn lmg-gold-lg" id="lmgWinReplay" aria-label="Replay"><i class="fa-solid fa-rotate-left"></i></button>
+        <button type="button" class="lmg-gold-btn lmg-gold-lg" id="lmgWinNext" aria-label="Next Level"><i class="fa-solid fa-play"></i></button>
+      </div>
+    </div>
+
+    <!-- GNOME WET / TRY AGAIN OVERLAY -->
+    <div class="lmg-fail-overlay" id="lmgFailOv" hidden>
+      <div class="lmg-fail-card">
+        <div class="lmg-fail-ico">🧙‍♂️💦</div>
+        <h3>Oops! A Gnome Got Wet!</h3>
+        <p>Use a Sand Block or close a Valve to keep the gnomes dry while watering the flowers.</p>
+        <div class="lmg-fail-btns">
+          <button type="button" class="lmg-btn-teal" id="lmgFailUndo"><i class="fa-solid fa-rotate-left"></i> Undo Last Move</button>
+          <button type="button" class="lmg-btn-amber" id="lmgFailRetry"><i class="fa-solid fa-arrows-rotate"></i> Retry Level</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<div class="lmg-ov" id="lmgLevelsOv" hidden><div class="lmg-modal"><h2>Choose Level</h2><p class="lmg-note">Water every flower and keep every gnome dry!</p><div class="lmg-lvl-grid" id="lmgLvlGrid"></div><button type="button" class="lmg-go" id="lmgLevelsClose">CLOSE</button></div></div>
+<div class="lmg-ov" id="lmgPauseOv" hidden><div class="lmg-modal"><h2>Game Paused</h2><p class="lmg-note">Your garden puzzle is safely paused.</p><button type="button" class="lmg-go" id="lmgResumeBtn">RESUME</button><button type="button" class="lmg-link" id="lmgPauseRestart">Restart Level</button></div></div>
+<div class="lmg-ov" id="lmgSetOv" hidden><div class="lmg-modal"><h2>Settings &amp; Guide</h2><label><span>Sound effects</span><input type="checkbox" id="lmgSfx"></label><label><span>Background music</span><input type="checkbox" id="lmgMus"></label><label><span>Volume</span><input type="range" id="lmgVol" min="0" max="1" step=".05"></label><label><span>Reduce motion</span><input type="checkbox" id="lmgRm"></label><h3>How to play</h3><p><strong>1. Sand Blocks:</strong> Tap a tan sand block to dig it up (+1 in your bag). Tap any empty grass tile to place a sand block and block water!<br><strong>2. Valves:</strong> Tap grey valves to turn them OPEN or CLOSED.<br><strong>3. Red Pipes:</strong> Fixed underground pipes — water entering one red ring flows out of its twin red ring!<br><strong>4. Hint Button:</strong> Stuck? Tap <strong>💡 Hint</strong> to see the exact next move.</p><button type="button" class="lmg-go" id="lmgSetClose">DONE</button></div></div>
+<div class="lmg-ov" id="lmgHistOv" hidden><div class="lmg-modal lmg-wide"><h2>Garden Progress</h2><p class="lmg-note" id="lmgHistSummary"></p><div class="lmg-hist" id="lmgHistList"></div><button type="button" class="lmg-go" id="lmgHistClose">CLOSE</button></div></div>
+
+<script src="nv_shell.js"></script>
+<script src="nv_welcome.js"></script>
+<script src="letme-engine.js"></script>
+<script src="letme_grow.js"></script>
+</body>
+</html>

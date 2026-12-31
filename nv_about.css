@@ -1,0 +1,373 @@
+/* ==========================================================
+   NOVAPLAY — About page
+   Backgrounds transparent (global space-bg dikhta hai).
+   ========================================================== */
+
+.nv-about {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+  font-family: "Fredoka", sans-serif;
+  color: #ffffff;
+
+
+}
+
+.nv-ab-wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 3vw, 25px);
+  margin-top: -25px;
+
+}
+
+/* ---------- 01 Hero (center aligned) ---------- */
+.nv-ab-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(30px, 60vw, 80px) 0 clamp(56px, 8vw, 110px);
+  background: transparent;
+  text-align: center;
+
+}
+
+/* Planets picture */
+/* Planets picture: poore About page ke peeche */
+/* Planets picture: sirf ek dafa, scroll par apni jagah */
+.nv-about {
+  z-index: auto;
+}
+/* ===== Planets picture: sirf About hero ke bg mein ===== */
+
+/* pichli dafa wali poore page ki picture band */
+.nv-about::before {
+  display: none;
+}
+
+.nv-ab-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("./public/images/games/planets.png");
+  background-repeat: no-repeat;   /* repeat nahi hogi */
+  background-position: center;
+  background-size: cover;         /* poora section cover karegi */
+  pointer-events: none;
+    background-position: center;
+  background-size: contain;     /* poori picture, baghair zoom */
+}
+
+/* text ke peeche wala orange dabba khatam */
+.nv-ab-hero .nv-ab-wrap {
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .nv-about::before {
+    background-size: 600px auto;
+  }
+}/* Text readable rakhne ke liye halka dark centre */
+.nv-ab-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(0, 23, 36, 0.55) 0%,
+    rgba(0, 23, 36, 0.25) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+
+}
+.nv-ab-hero__inner {
+  max-width: 860px;
+}
+
+.nv-ab-hero__title {
+  margin: 0 0 clamp(10px, 1.6vw, 16px);
+  font-family: "Titan One", "Fredoka", sans-serif;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 #e0680e,
+    0 4px 0 #b9500a,
+    0 10px 22px rgba(0, 0, 0, 0.45);
+
+}
+
+.nv-ab-hero__sub {
+  margin: 0 0 clamp(16px, 2.5vw, 26px);
+  font-size: clamp(1.1rem, 2.8vw, 1.7rem);
+  font-weight: 700;
+  color: #ffaa00;
+}
+
+.nv-ab-hero__text {
+  margin: 0 auto;
+  max-width: 46em;
+  font-size: clamp(1rem, 1.9vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.75;
+  color: #e6fbff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+}
+
+/* ---------- Sections ---------- */
+.nv-ab-section {
+  padding: clamp(28px, 5vw, 64px) 0;
+    background: transparent;
+
+}
+
+/* ---------- Row: media + body (zig-zag) ---------- */
+.nv-ab-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.nv-ab-row + .nv-ab-row {
+  margin-top: clamp(40px, 7vw, 96px);
+}
+
+.nv-ab-row--rev {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+
+.nv-ab-row--rev .nv-ab-media {
+  order: 2;
+}
+
+.nv-ab-media {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  justify-self: center;
+  width: 100%;
+  max-width: 420px;
+}
+
+.nv-ab-media img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.35));
+    background: transparent;
+
+}
+
+.nv-ab-body {
+  position: relative;
+  min-width: 0;
+}
+
+.nv-ab-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #ffaa00;
+  color: #ffffff;
+  font-family: "Titan One", "Fredoka", sans-serif;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 0 #b9500a;
+}
+
+.nv-ab-title {
+  margin: 0 0 clamp(10px, 1.6vw, 16px);
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(224, 104, 14, 0.9);
+}
+
+.nv-ab-body p {
+  max-width: 38em;
+  margin: 0 0 14px;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.75;
+  color: #cdeff5;
+}
+
+/* ---------- Chips (04) ---------- */
+.nv-ab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-ab-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 2px solid rgba(255, 170, 0, 0.7);
+  border-radius: 999px;
+  background: rgba(0, 30, 38, 0.45);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.nv-ab-chips i {
+  color: #ffaa00;
+}
+
+/* ---------- Icon list (05, 06) ---------- */
+.nv-ab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-ab-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: #cdeff5;
+}
+
+.nv-ab-list i {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0fc9a8;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.nv-ab-list strong {
+  color: #ffffff;
+}
+
+
+/* ---------- Tablet & mobile ---------- */
+@media (max-width: 900px) {
+  .nv-ab-row,
+  .nv-ab-row--rev {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .nv-ab-row--rev .nv-ab-media {
+    order: 0;
+  }
+
+  .nv-ab-media {
+    max-width: 320px;
+  }
+
+  .nv-ab-body p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .nv-ab-chips {
+    justify-content: center;
+  }
+
+  .nv-ab-list {
+    max-width: 38em;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .nv-ab-media {
+    max-width: 240px;
+  }
+
+  .nv-ab-list i {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+  
+
+
+
+
+
+
+
+
+
+/* ===== OUR STORY & OUR VISION IMAGE SIZE ===== */
+
+#our-story .nv-ab-media,
+#mission-vision .nv-ab-row:last-child .nv-ab-media {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+#our-story .nv-ab-media img,
+#mission-vision .nv-ab-row:last-child .nv-ab-media img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    #our-story .nv-ab-media,
+    #mission-vision .nv-ab-row:last-child .nv-ab-media {
+        max-width: 280px;
+    }
+}
+
+
+
+/* Learning for Every Level - Image Size */
+
+#levels .nv-ab-media {
+    max-width: 460px;
+    width: 100%;
+}
+
+#levels .nv-ab-media img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+}

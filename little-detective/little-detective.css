@@ -1,0 +1,25 @@
+.ld{font-family:Fredoka,sans-serif;color:#eaffff}
+.ld *{box-sizing:border-box}
+.ld h1,.ld h2,.ld h3{font-family:'Titan One',cursive;font-weight:400;margin:0}
+main.ld{max-width:1200px;margin:auto;padding:16px}
+.ld .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#001E26;border:1px solid #14b89c;border-radius:16px;padding:12px}
+.ld .bar h2{margin-right:auto;color:#ffd166;font-size:clamp(1.05rem,3vw,1.4rem)}
+.ld button{font:600 1rem Fredoka,sans-serif;cursor:pointer;border-radius:12px;padding:8px 14px;border:1px solid #14b89c;background:transparent;color:inherit;min-height:44px}
+.ld button:disabled{opacity:.5;cursor:default}
+.ld #message{min-height:1.4em;text-align:center;font-size:1.15rem;color:#ffd166;margin:10px 0}
+.ld .scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px}
+.ld figure{margin:0;text-align:center}
+.ld svg{width:100%;height:auto;display:block;margin-top:6px;border:3px solid #2ee6d6;border-radius:14px;cursor:pointer;touch-action:manipulation}
+.ld .ring{fill:none;stroke:#e11d48;stroke-width:8;pointer-events:none}
+.ld .ring.hinted{stroke:#7c3aed;stroke-dasharray:14}
+.ld .notebook{margin-top:14px;background:#001E26;border-radius:16px;padding:14px}
+.ld .overlay{position:fixed;inset:0;z-index:2000;display:flex;padding:16px;overflow:auto;background:#001724cc;backdrop-filter:blur(6px)}
+.ld .overlay[hidden]{display:none}
+.ld .ld-card{width:100%;max-width:420px;margin:auto;background:#fff;color:#14213d;border-radius:24px;padding:28px 24px;text-align:center}
+.ld .icon{font-size:3rem}
+.ld .ld-card h1{color:#e8690f;font-size:1.45rem}
+.ld .ld-card p{color:#64748b}
+.ld .ld-card label{display:block;text-align:left;font-weight:600;margin:14px 0 6px}
+.ld input,.ld select{width:100%;font:600 1rem Fredoka,sans-serif;padding:12px 14px;border:2px solid #99ded2;border-radius:12px;background:#f8fafc;color:#14213d}
+.ld .ld-card .start{width:100%;margin-top:20px;background:#14b89c;color:#fff;border:0;border-bottom:4px solid #0b7f6c;border-radius:30px;padding:13px}
+@media (max-width:600px){main.ld{padding:8px}.ld .bar button{flex:1 1 40%}.ld .bar h2,.ld #status{flex-basis:100%}}

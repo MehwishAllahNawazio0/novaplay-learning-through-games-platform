@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Digit Place Value Machine | NovaPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nv_library.css">
+  <link rel="stylesheet" href="nv_discover.css">
+  <link rel="stylesheet" href="nv_mobile.css">
+  <link rel="stylesheet" href="place-value-machine.css">
+</head>
+<body>
+<main class="pvm-app" id="pvmApp">
+
+  <!-- MAIN GAME STAGE (visible behind blurred welcome modal, just like Snowman!) -->
+  <section class="pvm-game" id="pvmGame" aria-label="3-Digit Place Value Machine Gameplay">
+    <div class="pvm-stage" id="pvmStage">
+      <!-- Lab Ceiling Skylights -->
+      <div class="pvm-ceiling" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+      <!-- Compact Top HUD -->
+      <div class="pvm-topbar">
+        <div class="pvm-top-left">
+          <span class="pvm-pill pvm-pill--who" id="pvmStudentBadge"></span>
+          <span class="pvm-pill pvm-pill--lvl" id="pvmLevelBadge">Level 1/5</span>
+          <span class="pvm-pill" id="pvmStepBadge">1/5</span>
+          <span class="pvm-score-box" aria-live="polite"><i class="fa-solid fa-star" aria-hidden="true"></i> <b id="pvmScore">0</b></span>
+        </div>
+
+        <div class="pvm-audio-bar" role="group" aria-label="Game controls">
+          <button type="button" class="pvm-ibtn on" id="pvmMusicBtn" aria-pressed="true" title="Background Music ON/OFF">
+            <i class="fa-solid fa-music" aria-hidden="true"></i><span>Music</span>
+          </button>
+          <button type="button" class="pvm-ibtn on" id="pvmSfxBtn" aria-pressed="true" title="Sound Effects ON/OFF">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i><span>SFX</span>
+          </button>
+          <button type="button" class="pvm-ibtn on" id="pvmVoiceBtn" aria-pressed="true" title="Voice ON/OFF">
+            <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>Voice</span>
+          </button>
+          <button type="button" class="pvm-ibtn" id="pvmReplayVoiceBtn" title="Replay instruction">
+            <i class="fa-solid fa-repeat" aria-hidden="true"></i><span>Speak</span>
+          </button>
+          <button type="button" class="pvm-ibtn" id="pvmHintBtn" title="Hint">
+            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>Hint</span>
+          </button>
+          <button type="button" class="pvm-ibtn" id="pvmHelpBtn" title="How to play">
+            <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="pvm-ibtn" id="pvmRestartBtn" title="Restart">
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Spoken/Written Guidance Pill -->
+      <div class="pvm-caption">
+        <p id="pvmPromptText" aria-live="polite">Load the 100, 10, and 1 chips into the hopper to make the number!</p>
+        <small id="pvmVoiceNote"></small>
+      </div>
+
+      <!-- FULL ILLUSTRATED VECTOR PLACE VALUE MACHINE -->
+      <div class="pvm-machine" id="pvmMachine">
+        <svg class="pvm-svg-machine" viewBox="0 0 920 465" role="img" aria-label="3-Digit Place Value Machine">
+          <defs>
+            <linearGradient id="chassisGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f37438"/>
+              <stop offset="18%" stop-color="#e55a1c"/>
+              <stop offset="85%" stop-color="#b83b0a"/>
+              <stop offset="100%" stop-color="#8a2805"/>
+            </linearGradient>
+            <linearGradient id="brassGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fcd34d"/>
+              <stop offset="50%" stop-color="#d97706"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </linearGradient>
+            <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#cbd5e1"/>
+              <stop offset="50%" stop-color="#64748b"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <radialGradient id="bulbGlow" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+              <stop offset="60%" stop-color="#facc15" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- ===== 1. RIGHT COILED COPPER PIPE & PLASMA INSULATOR ===== -->
+          <path d="M726,184 C746,162 762,126 782,118 C808,108 820,136 802,150 C782,164 816,174 800,190 C784,206 818,214 800,232 C784,248 814,262 794,282 C780,296 742,294 720,292" fill="none" stroke="#3b1d0a" stroke-width="20" stroke-linecap="round"/>
+          <path d="M726,184 C746,162 762,126 782,118 C808,108 820,136 802,150 C782,164 816,174 800,190 C784,206 818,214 800,232 C784,248 814,262 794,282 C780,296 742,294 720,292" fill="none" stroke="#7c411e" stroke-width="13" stroke-linecap="round"/>
+
+          <!-- Right Plasma Insulator Coil -->
+          <g class="pvm-plasma">
+            <rect x="720" y="362" width="110" height="14" rx="4" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="2.5"/>
+            <ellipse cx="755" cy="369" rx="7" ry="22" fill="#7dd3fc" fill-opacity="0.7" stroke="#0284c7" stroke-width="2.5"/>
+            <ellipse cx="776" cy="369" rx="7" ry="28" fill="#bae6fd" fill-opacity="0.8" stroke="#0284c7" stroke-width="2.5"/>
+            <ellipse cx="797" cy="369" rx="7" ry="20" fill="#7dd3fc" fill-opacity="0.7" stroke="#0284c7" stroke-width="2.5"/>
+            <circle cx="834" cy="369" r="9" fill="#fbbf24" stroke="#78350f" stroke-width="2.5"/>
+          </g>
+
+          <!-- ===== 2. LEFT ROBOTIC LIGHTBULB ARM ===== -->
+          <path d="M188,308 L128,302 L114,230" fill="none" stroke="#1e293b" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M188,308 L128,302 L114,230" fill="none" stroke="#cbd5e1" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="128" cy="302" r="11" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+          <circle class="pvm-bulb-aura" cx="112" cy="176" r="56" fill="url(#bulbGlow)"/>
+          <g class="pvm-bulb-rays" stroke="#fde047" stroke-width="4" stroke-linecap="round">
+            <line x1="112" y1="108" x2="112" y2="122"/>
+            <line x1="66" y1="126" x2="77" y2="137"/>
+            <line x1="158" y1="126" x2="147" y2="137"/>
+            <line x1="52" y1="172" x2="67" y2="172"/>
+            <line x1="172" y1="172" x2="157" y2="172"/>
+          </g>
+          <rect x="97" y="210" width="30" height="20" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+          <path class="pvm-bulb-glass" d="M88,192 C76,178 76,148 94,136 C106,128 118,128 130,136 C148,148 148,178 136,192 L127,210 L97,210 Z" fill="rgba(226,232,240,.22)" stroke="#1e293b" stroke-width="3.5"/>
+          <path d="M104,196 L104,174 C104,166 112,166 112,174 C112,166 120,166 120,174 L120,196" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- ===== 3. LEFT CONTROL TOWER + LEVER + ECG ===== -->
+          <g id="pvmLeverGroup" class="pvm-lever-svg" role="button" tabindex="0" aria-label="Pull lever to test machine" style="cursor:pointer">
+            <rect x="136" y="74" width="10" height="46" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2.5" transform="rotate(-30 144 120)"/>
+            <path d="M110,64 C114,54 126,56 128,68 L120,82 L106,74 Z" fill="#7c3f16" stroke="#1e293b" stroke-width="2.5"/>
+          </g>
+          <g>
+            <path class="pvm-beacon-svg" d="M174,80 C174,60 198,60 198,80 Z" fill="#dc2626" stroke="#1e293b" stroke-width="3"/>
+            <rect x="170" y="80" width="32" height="8" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2.5"/>
+            <polygon points="154,88 210,88 202,168 164,168" fill="#334155" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="163" y="98" width="38" height="28" rx="4" fill="#052e16" stroke="#0f172a" stroke-width="2.5"/>
+            <polyline id="pvmEcgLine" class="pvm-ecg-line" points="166,114 174,114 178,104 183,122 188,108 192,114 198,114" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="pvm-led-g" cx="183" cy="140" r="6" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+            <circle class="pvm-led-r" cx="183" cy="156" r="6" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+          </g>
+
+          <!-- ===== 4. CHEERING OWL INSIDE HOPPER ===== -->
+          <g id="pvmHopperOwl" class="pvm-hopper-owl">
+            <ellipse cx="460" cy="112" rx="42" ry="38" fill="#8b4a1e" stroke="#431407" stroke-width="2.5"/>
+            <path d="M416,95 Q400,108 414,126 Q426,120 428,106 Z" fill="#7c3f16"/>
+            <path d="M504,95 Q520,108 506,126 Q494,120 492,106 Z" fill="#7c3f16"/>
+            <path d="M438,104 Q460,96 482,104 L485,124 L478,120 L473,132 L466,124 L460,134 L454,124 L447,132 L442,120 L435,124 Z" fill="#ebd3be"/>
+            <circle cx="445" cy="90" r="15" fill="#fff"/>
+            <circle cx="475" cy="90" r="15" fill="#fff"/>
+            <circle cx="447" cy="90" r="8" fill="#1e1b18"/><circle cx="449" cy="87" r="2.5" fill="#fff"/>
+            <circle cx="473" cy="90" r="8" fill="#1e1b18"/><circle cx="475" cy="87" r="2.5" fill="#fff"/>
+            <path d="M426,72 Q440,66 452,75" fill="none" stroke="#1e1b18" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M494,72 Q480,66 468,75" fill="none" stroke="#1e1b18" stroke-width="4.5" stroke-linecap="round"/>
+            <polygon points="454,95 466,95 460,106" fill="#f59e0b"/>
+          </g>
+
+          <!-- ===== 5. TOP FUNNEL HOPPER & SIDE GOLD VENTS ===== -->
+          <rect x="242" y="160" width="60" height="12" rx="3" fill="url(#brassGrad)" stroke="#431407" stroke-width="2.5"/>
+          <rect x="618" y="160" width="60" height="12" rx="3" fill="url(#brassGrad)" stroke="#431407" stroke-width="2.5"/>
+          <g id="pvmHopper" style="cursor:pointer">
+            <polygon points="354,114 566,114 532,164 388,164" fill="url(#chassisGrad)" stroke="#431407" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="342" y="102" width="236" height="14" rx="5" fill="url(#brassGrad)" stroke="#431407" stroke-width="3.5"/>
+            <rect x="382" y="164" width="156" height="12" rx="2" fill="url(#brassGrad)" stroke="#431407" stroke-width="3"/>
+            <circle cx="406" cy="126" r="2.5" fill="#431407"/><circle cx="402" cy="142" r="2.5" fill="#431407"/>
+            <circle cx="514" cy="126" r="2.5" fill="#431407"/><circle cx="518" cy="142" r="2.5" fill="#431407"/>
+            <g id="pvmDropAnim"></g>
+          </g>
+
+          <!-- ===== 6. RIGHT OWL MASCOT + TARGET NUMBER SIGN ===== -->
+          <g id="pvmRightOwlWrap">
+            <g id="pvmSignGroup">
+              <line x1="654" y1="62" x2="654" y2="128" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="612" y="16" width="84" height="48" rx="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+              <text id="pvmTarget" x="654" y="51" text-anchor="middle" fill="#0f172a" font-family="Fredoka, sans-serif" font-weight="700" font-size="31" letter-spacing="2">507</text>
+            </g>
+            <g id="pvmOwl" class="pvm-owl">
+              <ellipse cx="640" cy="160" rx="10" ry="5" fill="#f59e0b"/>
+              <ellipse cx="662" cy="160" rx="10" ry="5" fill="#f59e0b"/>
+              <ellipse cx="651" cy="120" rx="34" ry="37" fill="#8b4a1e" stroke="#431407" stroke-width="2"/>
+              <path d="M618,110 Q604,122 615,138 Q628,138 634,126 Z" fill="#a15928"/>
+              <path d="M680,108 Q700,102 695,90 Q690,85 684,96 L675,122 Z" fill="#a15928"/>
+              <line x1="693" y1="68" x2="686" y2="120" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+              <path d="M634,118 Q651,112 668,118 L671,136 L665,132 L661,142 L655,136 L651,145 L647,136 L641,142 L637,132 L631,136 Z" fill="#ebd3be"/>
+              <circle cx="639" cy="100" r="13.5" fill="#fff"/>
+              <circle cx="663" cy="100" r="13.5" fill="#fff"/>
+              <circle cx="641" cy="101" r="7" fill="#1e1b18"/><circle cx="643" cy="98" r="2.2" fill="#fff"/>
+              <circle cx="661" cy="101" r="7" fill="#1e1b18"/><circle cx="663" cy="98" r="2.2" fill="#fff"/>
+              <path d="M622,84 Q634,78 646,86" fill="none" stroke="#1e1b18" stroke-width="4" stroke-linecap="round"/>
+              <path d="M680,84 Q668,78 656,86" fill="none" stroke="#1e1b18" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="646,105 656,105 651,115" fill="#f59e0b"/>
+            </g>
+          </g>
+
+          <!-- ===== 7. MAIN RIVETED MACHINE CHASSIS ===== -->
+          <rect x="188" y="176" width="544" height="222" rx="34" fill="url(#chassisGrad)" stroke="#431407" stroke-width="4"/>
+          <path d="M220,183 H700" stroke="rgba(255,255,255,.38)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M194,204 H726" stroke="#7c2d12" stroke-width="2.5" opacity=".45"/>
+
+          <rect x="206" y="396" width="508" height="20" rx="6" fill="url(#brassGrad)" stroke="#431407" stroke-width="3.5"/>
+          <path d="M236,416 H276 L282,442 H228 Z" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M644,416 H684 L692,442 H638 Z" fill="url(#steelGrad)" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+
+          <rect x="732" y="210" width="26" height="48" rx="6" fill="url(#brassGrad)" stroke="#431407" stroke-width="3"/>
+          <rect x="738" y="218" width="14" height="12" rx="2" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+          <rect x="738" y="236" width="14" height="12" rx="2" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+
+          <!-- ===== 8. LEFT BIG SPOKED GEAR + BOTTOM CRANK HANDLE ===== -->
+          <g id="pvmCrankGroup" class="pvm-crank-group" style="transform-origin:190px 352px">
+            <rect x="148" y="346" width="46" height="12" rx="5" fill="#cbd5e1" stroke="#1e293b" stroke-width="3"/>
+            <rect x="144" y="348" width="12" height="44" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+            <path d="M136,386 L156,386 L152,414 L140,414 Z" fill="#8b4a1e" stroke="#1e293b" stroke-width="3"/>
+          </g>
+
+          <g id="pvmGearLeft" class="pvm-gear-left" style="transform-origin:206px 282px">
+            <circle cx="206" cy="282" r="52" fill="#64748b" stroke="#1e293b" stroke-width="4" stroke-dasharray="14 8"/>
+            <circle cx="206" cy="282" r="44" fill="#475569" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="206" cy="282" r="32" fill="#9a3412" stroke="#1e293b" stroke-width="3"/>
+            <line x1="206" y1="242" x2="206" y2="322" stroke="#cbd5e1" stroke-width="7"/>
+            <line x1="166" y1="282" x2="246" y2="282" stroke="#cbd5e1" stroke-width="7"/>
+            <line x1="178" y1="254" x2="234" y2="310" stroke="#cbd5e1" stroke-width="6"/>
+            <line x1="234" y1="254" x2="178" y2="310" stroke="#cbd5e1" stroke-width="6"/>
+            <circle cx="206" cy="282" r="14" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="206" cy="282" r="5" fill="#fbbf24"/>
+          </g>
+
+          <!-- ===== 9. RIGHT DRIVE BELT & PULLEYS ===== -->
+          <polygon points="658,296 710,282 746,342 664,344" fill="none" stroke="#1e293b" stroke-width="7" stroke-linejoin="round"/>
+          <g id="pvmGearRight" class="pvm-gear-right" style="transform-origin:682px 312px">
+            <circle cx="682" cy="312" r="34" fill="#475569" stroke="#cbd5e1" stroke-width="4"/>
+            <circle cx="682" cy="312" r="24" fill="#1e293b"/>
+            <line x1="682" y1="286" x2="682" y2="338" stroke="#94a3b8" stroke-width="4"/>
+            <line x1="656" y1="312" x2="708" y2="312" stroke="#94a3b8" stroke-width="4"/>
+            <line x1="664" y1="294" x2="700" y2="330" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="700" y1="294" x2="664" y2="330" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="682" cy="312" r="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/>
+          </g>
+          <g id="pvmGearRightSmall" class="pvm-gear-right" style="transform-origin:736px 338px">
+            <circle cx="736" cy="338" r="13" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="736" cy="338" r="4.5" fill="#19e3cf"/>
+          </g>
+
+          <!-- ===== 10. THREE CENTRAL PLACE-VALUE WINDOWS ===== -->
+          <g class="pvm-win-col" data-place="h">
+            <rect x="272" y="212" width="114" height="156" rx="14" fill="rgba(67,20,7,.35)" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect class="pvm-win-box" x="280" y="220" width="98" height="98" rx="8" fill="#163c24" stroke="#f59e0b" stroke-width="3.5"/>
+            <text id="pvmCountH" x="329" y="290" text-anchor="middle" fill="#fff" font-family="Fredoka, sans-serif" font-weight="700" font-size="62">0</text>
+            <rect x="280" y="328" width="98" height="30" rx="8" fill="#fffbeb" stroke="#431407" stroke-width="2.5"/>
+            <text x="329" y="349" text-anchor="middle" fill="#0f172a" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">hundreds</text>
+            <g class="pvm-svg-minus" data-act="rem" data-p="h" role="button" tabindex="0" aria-label="Remove one hundred" style="cursor:pointer">
+              <circle cx="366" cy="233" r="11" fill="rgba(15,23,42,.78)" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="361" y1="233" x2="371" y2="233" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <g class="pvm-win-col" data-place="t">
+            <rect x="403" y="212" width="114" height="156" rx="14" fill="rgba(67,20,7,.35)" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect class="pvm-win-box" x="411" y="220" width="98" height="98" rx="8" fill="#163c24" stroke="#f59e0b" stroke-width="3.5"/>
+            <text id="pvmCountT" x="460" y="290" text-anchor="middle" fill="#fff" font-family="Fredoka, sans-serif" font-weight="700" font-size="62">0</text>
+            <rect x="411" y="328" width="98" height="30" rx="8" fill="#fffbeb" stroke="#431407" stroke-width="2.5"/>
+            <text x="460" y="349" text-anchor="middle" fill="#0f172a" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">tens</text>
+            <g class="pvm-svg-minus" data-act="rem" data-p="t" role="button" tabindex="0" aria-label="Remove one ten" style="cursor:pointer">
+              <circle cx="497" cy="233" r="11" fill="rgba(15,23,42,.78)" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="492" y1="233" x2="502" y2="233" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <g class="pvm-win-col" data-place="o">
+            <rect x="534" y="212" width="114" height="156" rx="14" fill="rgba(67,20,7,.35)" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect class="pvm-win-box" x="542" y="220" width="98" height="98" rx="8" fill="#163c24" stroke="#f59e0b" stroke-width="3.5"/>
+            <text id="pvmCountO" x="591" y="290" text-anchor="middle" fill="#fff" font-family="Fredoka, sans-serif" font-weight="700" font-size="62">0</text>
+            <rect x="542" y="328" width="98" height="30" rx="8" fill="#fffbeb" stroke="#431407" stroke-width="2.5"/>
+            <text x="591" y="349" text-anchor="middle" fill="#0f172a" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">ones</text>
+            <g class="pvm-svg-minus" data-act="rem" data-p="o" role="button" tabindex="0" aria-label="Remove one one" style="cursor:pointer">
+              <circle cx="628" cy="233" r="11" fill="rgba(15,23,42,.78)" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="623" y1="233" x2="633" y2="233" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div class="pvm-feedback" id="pvmFeedback" role="status" aria-live="polite" hidden></div>
+
+      <!-- Lab Floor + 3 Neon-Green Sticker PCB Chips + White Reset -->
+      <div class="pvm-floor">
+        <div class="pvm-dock-chips" aria-label="Computer chips">
+          <button type="button" class="pvm-pcb-btn pvm-pcb-btn--h" data-chip="h" draggable="true" aria-label="Load 100 chip">
+            <svg class="pvm-pcb-svg pvm-pcb-svg--100" viewBox="0 0 92 92" width="88" height="88" aria-hidden="true">
+              <rect x="2" y="2" width="88" height="88" rx="10" fill="#f1f5f9"/>
+              <rect x="7" y="7" width="78" height="78" rx="7" fill="#39ff14"/>
+              <rect x="12" y="12" width="68" height="68" rx="5" fill="#0a4d22" stroke="#000" stroke-width="4"/>
+              <path d="M22,22 V70 M34,22 H50 V70 H34 Z M58,22 H72 V70 H58 Z M12,48 H18 L20,56 H24 M34,36 H42 V58 H34 M58,48 H66 V70 M72,34 H80" fill="none" stroke="#39ff14" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="pvm-pcb-btn pvm-pcb-btn--t" data-chip="t" draggable="true" aria-label="Load 10 chip">
+            <svg class="pvm-pcb-svg pvm-pcb-svg--10" viewBox="0 0 42 132" width="38" height="122" aria-hidden="true">
+              <rect x="2" y="2" width="38" height="128" rx="7" fill="#f1f5f9"/>
+              <rect x="5" y="5" width="32" height="122" rx="5" fill="#39ff14"/>
+              <g fill="#0a4d22" stroke="#000" stroke-width="2">
+                <rect x="8" y="8" width="26" height="10" rx="1.5"/><rect x="8" y="20" width="26" height="10" rx="1.5"/>
+                <rect x="8" y="32" width="26" height="10" rx="1.5"/><rect x="8" y="44" width="26" height="10" rx="1.5"/>
+                <rect x="8" y="56" width="26" height="10" rx="1.5"/><rect x="8" y="68" width="26" height="10" rx="1.5"/>
+                <rect x="8" y="80" width="26" height="10" rx="1.5"/><rect x="8" y="92" width="26" height="10" rx="1.5"/>
+                <rect x="8" y="104" width="26" height="10" rx="1.5"/><rect x="8" y="116" width="26" height="10" rx="1.5"/>
+              </g>
+            </svg>
+          </button>
+
+          <button type="button" class="pvm-pcb-btn pvm-pcb-btn--o" data-chip="o" draggable="true" aria-label="Load 1 chip">
+            <svg class="pvm-pcb-svg pvm-pcb-svg--1" viewBox="0 0 48 44" width="46" height="42" aria-hidden="true">
+              <rect x="2" y="2" width="44" height="40" rx="6" fill="#f1f5f9"/>
+              <rect x="5" y="5" width="38" height="34" rx="4" fill="#39ff14"/>
+              <rect x="8" y="8" width="32" height="28" rx="3" fill="#0a4d22" stroke="#000" stroke-width="2.5"/>
+              <path d="M13,8 V28 H25 M13,28 V34 M19,28 V34 M25,28 V34 M25,20 H36 V8" fill="none" stroke="#39ff14" stroke-width="1.8"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pvm-dock-actions">
+          <button type="button" class="pvm-reset-btn" id="pvmClearBtn">reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- EXACT NOVAPLAY WHITE BLURRED-OVERLAY WELCOME MODAL (with Train Icon!) -->
+<div class="pvm-welcome-ov" id="pvmWelcome" role="dialog" aria-modal="true" aria-labelledby="pvmWTitle">
+  <div class="pvm-welcome-card">
+    <div class="pvm-wicon" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="62" height="48">
+        <!-- Steam puffs -->
+        <circle cx="19" cy="11" r="5" fill="#cbd5e1"/>
+        <circle cx="27" cy="7" r="6" fill="#e2e8f0"/>
+        <!-- Chimney & Boiler -->
+        <rect x="14" y="16" width="10" height="12" rx="2" fill="#334155"/>
+        <rect x="10" y="26" width="34" height="18" rx="5" fill="#E0680E" stroke="#431407" stroke-width="2"/>
+        <!-- Cab -->
+        <rect x="38" y="15" width="22" height="29" rx="4" fill="#0d9488" stroke="#042f2e" stroke-width="2"/>
+        <rect x="43" y="20" width="12" height="10" rx="2" fill="#ecfeff"/>
+        <!-- Wheels -->
+        <circle cx="19" cy="46" r="6" fill="#334155" stroke="#fbbf24" stroke-width="2"/>
+        <circle cx="34" cy="46" r="6" fill="#334155" stroke="#fbbf24" stroke-width="2"/>
+        <circle cx="51" cy="46" r="7" fill="#334155" stroke="#fbbf24" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <h1 id="pvmWTitle">Welcome to Place Value Machine!</h1>
+    <p class="pvm-wdesc">Enter your name and class to load chips and start the train machine!</p>
+    <form id="pvmStartForm" novalidate>
+      <label for="pvmName"><i class="fa-solid fa-user" aria-hidden="true"></i> Student Name:</label>
+      <input id="pvmName" type="text" maxlength="30" placeholder="Enter your name" autocomplete="given-name">
+
+      <label for="pvmGrade"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Select Grade / Class:</label>
+      <select id="pvmGrade" required>
+        <option value="">Choose your grade</option>
+        <option value="PreK">Pre-K</option>
+        <option value="K">Kindergarten</option>
+        <option value="1">Grade 1</option>
+        <option value="2">Grade 2</option>
+        <option value="3">Grade 3</option>
+        <option value="4">Grade 4</option>
+        <option value="5">Grade 5</option>
+        <option value="6">Grade 6</option>
+        <option value="7">Grade 7</option>
+      </select>
+
+      <div class="pvm-werr" id="pvmWErr" role="alert"></div>
+      <button type="submit" class="pvm-wsubmit" id="pvmStartBtn">
+        Start Challenge! <i class="fa-solid fa-train" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- LEVEL / GAME COMPLETION MODAL -->
+<div class="pvm-overlay" id="pvmModal" hidden role="dialog" aria-modal="true" aria-labelledby="pvmMTitle">
+  <div class="pvm-modal">
+    <div class="pvm-micon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+    <h2 id="pvmMTitle">Level Complete!</h2>
+    <p id="pvmMText"></p>
+    <div class="pvm-mstats" id="pvmMStats"></div>
+    <div class="pvm-mactions">
+      <button type="button" class="pvm-btn pvm-btn--primary" id="pvmNextBtn"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Next Level</button>
+      <button type="button" class="pvm-btn pvm-btn--ghost-dark" id="pvmReplayBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Replay Level</button>
+      <a class="pvm-btn pvm-btn--ghost-dark" href="nv_sections.html#games"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> All Games</a>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY MODAL -->
+<div class="pvm-overlay" id="pvmHelpModal" hidden role="dialog" aria-modal="true" aria-labelledby="pvmHTitle">
+  <div class="pvm-modal">
+    <h2 id="pvmHTitle">How to Fix the Machine</h2>
+    <ul class="pvm-hlist">
+      <li><b>1. Look at the Owl's sign</b> at the top right (for example, <b>507</b>).</li>
+      <li><b>2. Drag a green chip into the top hopper</b> (or tap a chip below!) to load <b>100</b>, <b>10</b>, or <b>1</b>.</li>
+      <li><b>3. Watch the 3 screens:</b> <b>hundreds</b>, <b>tens</b>, and <b>ones</b> count up as the gear & crank handle turn!</li>
+      <li><b>4. Zero rule:</b> For <b>507</b>, tens is <b>0</b> — leave tens at <b>0</b>!</li>
+      <li><b>5. Fix mistakes:</b> Tap the small <b>-</b> in the corner of a window or press <b>reset</b>.</li>
+    </ul>
+    <p class="pvm-hkeys">Keyboard: <b>1</b> (+100), <b>2</b> (+10), <b>3</b> (+1), <b>Enter</b> (Pull Lever), <b>R</b> (Reset).</p>
+    <button type="button" class="pvm-btn pvm-btn--primary" id="pvmHelpClose" style="width:100%;justify-content:center">Got it!</button>
+  </div>
+</div>
+
+<script src="nv_shell.js"></script>
+<script src="place-value-machine.js"></script>
+</body>
+</html>

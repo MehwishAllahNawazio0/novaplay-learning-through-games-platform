@@ -1,0 +1,44 @@
+.ng-section{background:transparent;padding:48px 16px;font-family:"Baloo 2","Fredoka",system-ui,sans-serif}
+.ng-wrap{max-width:1240px;margin:0 auto}
+.ng-heading{color:#fff;font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;margin:0 0 28px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.ng-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+.ng-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:8px 8px 12px;border:2px solid #0b9c82;border-radius:18px;background:#14c8a4;color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:0 5px 0 #0b8f76;transition:transform .15s,box-shadow .15s}
+.ng-card:hover,.ng-card:focus-visible{transform:translateY(-6px);box-shadow:0 11px 0 #0b8f76,0 16px 26px rgba(0,0,0,.35);outline:3px solid #ffe066;outline-offset:2px}
+.ng-free{position:absolute;top:-10px;left:-8px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#8ec91a;border:2px solid #fff;font-size:.62rem;font-weight:800;transform:rotate(-12deg)}
+.ng-thumb{position:relative;display:grid;place-items:center;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 30% 25%,var(--c1),var(--c2))}
+.ng-thumb::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.25) 2px,transparent 2px) 0 0/16px 16px}
+.ng-emoji{position:relative;font-size:clamp(3.4rem,9vw,5rem);filter:drop-shadow(0 5px 0 rgba(0,0,0,.25))}
+.ng-soon{position:absolute;bottom:8px;padding:2px 10px;border-radius:99px;background:#111d;font-size:.75rem;font-weight:700}
+.ng-name{font-weight:800;font-size:1.05rem;line-height:1.15;padding:0 4px}
+.ng-meta{display:flex;justify-content:space-between;align-items:center;padding:0 4px;font-size:.9rem}
+.ng-meta i{font-size:1.4rem}
+.ng-modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:12px;background:rgba(3,22,28,.82);backdrop-filter:blur(4px)}
+.ng-modal[hidden]{display:none}
+.ng-box{position:relative;width:min(640px,100%);max-height:94vh;overflow:auto;padding:22px 18px 24px;border:3px solid #14c8a4;border-radius:22px;background:#073b45;color:#fff;text-align:center;animation:ngPop .22s ease-out}
+@keyframes ngPop{from{transform:scale(.92);opacity:0}}
+.ng-close{position:absolute;top:8px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#ff5d8f;color:#fff;font-size:1.6rem;cursor:pointer}
+.ng-title{margin:0 40px 14px;font-weight:800;font-size:clamp(1.3rem,4vw,1.8rem)}
+.ng-sub{margin:0 0 14px;opacity:.9}
+.ng-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ng-pill{min-width:104px;padding:12px 20px;border:0;border-radius:99px;background:var(--p,#ffb703);color:#14232a;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .12s}
+.ng-pill:hover,.ng-pill:focus-visible{transform:translateY(-3px);outline:3px solid #fff}
+.ng-hud{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:700}
+.ng-mem{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:10px}
+.ng-tile{aspect-ratio:1/1;perspective:600px;border:0;background:none;padding:0;cursor:pointer}
+.ng-tile span{position:absolute;inset:0}
+.ng-tile{position:relative}
+.ng-in{position:absolute;inset:0;transition:transform .4s;transform-style:preserve-3d}
+.ng-tile.on .ng-in{transform:rotateY(180deg)}
+.ng-f,.ng-b{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;backface-visibility:hidden;font-weight:800;font-size:clamp(1.3rem,6vw,2.4rem)}
+.ng-f{background:linear-gradient(135deg,#8e7dff,#3a86ff);font-size:1.8rem}
+.ng-b{transform:rotateY(180deg);background:#fff;color:#14232a;font-size:clamp(.9rem,3.4vw,1.4rem);text-align:center;line-height:1.1}
+.ng-tile.done .ng-b{background:#b8f2c9}
+.ng-track{position:relative;height:56px;margin:8px 0 18px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.ng-rocket{position:absolute;top:6px;left:0;font-size:2rem;transition:left .5s ease}
+.ng-q{font-size:clamp(2rem,8vw,3rem);font-weight:800;margin:6px 0 16px}
+.ng-stars{font-size:2.6rem;letter-spacing:6px;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.ng-card,.ng-in,.ng-rocket,.ng-box{transition:none;animation:none}}
+.ng-sky{position:relative;height:min(52vh,380px);border-radius:16px;overflow:hidden;touch-action:none;background:#021a20 radial-gradient(rgba(255,255,255,.35) 1.5px,transparent 1.5px) 0 0/34px 34px;border:2px solid #14c8a4;transition:box-shadow .15s}
+.ng-sky.hurt{box-shadow:inset 0 0 40px #ff5d8f}
+.ng-ship{position:absolute;bottom:8px;font-size:2.4rem;transform:translateX(-50%) rotate(-45deg);pointer-events:none}
+.ng-planet{position:absolute;top:-56px;width:56px;height:56px;margin-left:-28px;border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:800;color:#14232a;box-shadow:inset -8px -6px 0 rgba(0,0,0,.22);pointer-events:none}

@@ -1,0 +1,591 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#E0680E"><title>NovaPlay | Worksheets Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="nv_library.css"><link rel="stylesheet" href="nv_discover.css"><link rel="stylesheet" href="nv_mobile.css"><link rel="stylesheet" href="worksheets.css"></head><body>  <!-- GLOBAL SPACE BACKGROUND STYLES (kept here so they always apply) -->
+    <style id="space-bg-styles">
+/* ==========================================================
+   NOVAPLAY — SpaceBackground
+   Base: #001E26 → #001724. Colourful planets, turquoise + gold stars.
+   ========================================================== */
+
+.space-bg {
+  --scale: 1;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(0, 112, 101, 0.1), transparent 55%),
+    linear-gradient(160deg, #001e26 0%, #001724 100%);
+}
+
+.space-bg > div {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Soft horizontal pills ---------- */
+.pill {
+  position: absolute;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.06), rgba(34, 211, 238, 0.025));
+  filter: blur(3px);
+  opacity: 0.8;
+}
+
+/* ---------- Dark staggered bars (reference look) ---------- */
+.bars {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10px * var(--scale));
+}
+
+.bars--right { right: -24px; align-items: flex-end; }
+.bars--left  { left: -24px;  align-items: flex-start; }
+
+.bar {
+  width: calc(var(--w) * var(--scale));
+  height: calc(17px * var(--scale));
+  border-radius: calc(7px * var(--scale));
+  background: linear-gradient(90deg, rgba(0, 10, 15, 0.3), rgba(0, 10, 15, 0.12));
+  filter: blur(0.6px);
+}
+
+/* ---------- Glowing dots ---------- */
+.dot {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 calc(var(--s) * 3) var(--c);
+  opacity: var(--o);
+  animation: space-fade var(--d) ease-in-out var(--delay) infinite;
+}
+
+/* ---------- Four-point stars ---------- */
+.star {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  opacity: var(--o-max);
+  animation: space-twinkle var(--d) ease-in-out var(--delay) infinite;
+}
+
+.star::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+.star::before {
+  content: '';
+  position: absolute;
+  inset: -90%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0%, transparent 62%);
+  opacity: 0.16;
+}
+
+.star--glow::before {
+  animation: space-glow calc(var(--d) * 1.3) ease-in-out var(--delay) infinite;
+}
+
+/* ---------- Planets ---------- */
+.planet {
+  --d: calc(var(--size) * var(--scale));
+  position: absolute;
+  top: var(--y);
+  left: clamp(calc(var(--d) * 0.5), var(--x), calc(100% - var(--d) * 1.5));
+  width: var(--d);
+  height: var(--d);
+  will-change: translate, rotate;
+  animation:
+    space-float var(--float) ease-in-out var(--delay) infinite alternate,
+    space-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+}
+
+.planet__body {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--c2);
+  box-shadow: 0 0 calc(var(--d) * 0.4) var(--glow);
+}
+
+/* Rotating surface texture (200% wide, tile = one planet width => seamless loop) */
+.planet__surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: space-spin var(--spin) linear infinite;
+  will-change: translate;
+}
+
+/* Sphere lighting */
+.planet__body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 27%, rgba(255, 255, 255, 0.28), transparent 42%),
+    radial-gradient(circle at 72% 78%, rgba(0, 18, 24, 0.55), transparent 66%);
+  box-shadow: inset calc(var(--d) * -0.08) calc(var(--d) * -0.1) calc(var(--d) * 0.2) rgba(0, 20, 26, 0.45);
+}
+
+/* Surface: craters */
+.planet--craters .planet__surface {
+  background-image:
+    radial-gradient(circle at 20% 28%, var(--c3) 0 8%, transparent 9%),
+    radial-gradient(circle at 54% 64%, var(--c3) 0 11%, transparent 12%),
+    radial-gradient(circle at 80% 26%, var(--c3) 0 6%, transparent 7%),
+    radial-gradient(circle at 30% 80%, var(--c3) 0 5%, transparent 6%),
+    radial-gradient(circle at 88% 74%, var(--c3) 0 6%, transparent 7%),
+    radial-gradient(ellipse 40% 30% at 45% 40%, var(--c1), transparent 100%);
+}
+
+/* Surface: bands */
+.planet--banded .planet__surface {
+  background-image:
+    radial-gradient(ellipse 16% 7% at 62% 62%, var(--c3) 0 70%, transparent 100%),
+    linear-gradient(
+      180deg,
+      transparent 0 8%,
+      var(--c1) 8% 14%,
+      transparent 14% 30%,
+      var(--c3) 30% 36%,
+      transparent 36% 52%,
+      var(--c1) 52% 60%,
+      transparent 60% 74%,
+      var(--c3) 74% 82%,
+      transparent 82%
+    );
+}
+
+/* Surface: soft blotches */
+.planet--plain .planet__surface {
+  background-image:
+    radial-gradient(ellipse 34% 20% at 30% 32%, var(--c1) 0 60%, transparent 100%),
+    radial-gradient(ellipse 28% 22% at 72% 64%, var(--c3) 0 60%, transparent 100%),
+    radial-gradient(ellipse 22% 14% at 50% 82%, var(--c1) 0 60%, transparent 100%);
+}
+
+/* Polar ice cap */
+.planet--cap .planet__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 70% 30% at 50% 0%, rgba(228, 255, 252, 0.85) 0 70%, transparent 100%);
+}
+
+/* Rings: back half hides behind the planet, front half crosses over it */
+.planet__ring {
+  position: absolute;
+  top: 31%;
+  bottom: 31%;
+  left: -45%;
+  right: -45%;
+  border: calc(var(--d) * 0.06) solid var(--ring);
+  border-radius: 50%;
+  opacity: 0.85;
+  rotate: var(--tilt);
+}
+
+.planet__ring--back {
+  z-index: 0;
+  clip-path: inset(0 0 50% 0);
+}
+
+.planet__ring--front {
+  z-index: 2;
+  clip-path: inset(50% 0 0 0);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes space-float {
+  from { translate: 0 calc(var(--amp) * -1); }
+  to   { translate: 0 var(--amp); }
+}
+
+@keyframes space-sway {
+  from { rotate: calc(var(--sway-deg) * -1); }
+  to   { rotate: var(--sway-deg); }
+}
+
+@keyframes space-spin {
+  to { translate: -50% 0; }
+}
+
+@keyframes space-twinkle {
+  0%, 100% { opacity: var(--o-min); scale: 0.7; }
+  50%      { opacity: var(--o-max); scale: 1.1; }
+}
+
+@keyframes space-fade {
+  0%, 100% { opacity: calc(var(--o) * 0.3); }
+  50%      { opacity: var(--o); }
+}
+
+@keyframes space-glow {
+  0%, 100% { opacity: 0.1; }
+  50%      { opacity: 0.5; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .space-bg { --scale: 0.9; }
+}
+
+@media (max-width: 640px) {
+  .space-bg { --scale: 0.72; }
+  .planet--hide-sm { display: none; }
+  .space-bg__dots .dot:nth-child(n + 29) { display: none; }
+  .space-bg__stars .star:nth-child(n + 11) { display: none; }
+  .pill:nth-child(n + 4) { display: none; }
+  .bars--hide-sm { display: none; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .space-bg *,
+  .space-bg *::before,
+  .space-bg *::after {
+    animation: none !important;
+  }
+}
+
+/* ---- Site integration: guarantees the bg shows even behind the banner picture ---- */
+html { background: #001e26 !important; }
+body { background: transparent !important; background-image: none !important; }
+.home-section, .hero-banner, .demo-hero { background: transparent !important; }
+/* dark parts of the picture become see-through, so the planets/stars show behind it */
+.banner-image { mix-blend-mode: lighten; }
+    </style>
+</head>
+<body>
+
+  <!-- GLOBAL SPACE BACKGROUND (behind everything) -->
+  <div class="space-bg" aria-hidden="true"><div class="space-bg__bars"><div class="bars bars--right" style="top:13%"><span class="bar" style="--w:70px"></span><span class="bar" style="--w:140px"></span><span class="bar" style="--w:100px"></span><span class="bar" style="--w:170px"></span><span class="bar" style="--w:120px"></span><span class="bar" style="--w:90px"></span></div><div class="bars bars--left bars--hide-sm" style="top:56%"><span class="bar" style="--w:150px"></span><span class="bar" style="--w:100px"></span><span class="bar" style="--w:190px"></span><span class="bar" style="--w:120px"></span><span class="bar" style="--w:80px"></span></div><div class="bars bars--right bars--hide-sm" style="top:74%"><span class="bar" style="--w:130px"></span><span class="bar" style="--w:190px"></span><span class="bar" style="--w:110px"></span><span class="bar" style="--w:160px"></span></div></div><div class="space-bg__pills"><span class="pill" style="left:6%;top:18%;width:190px;height:20px"></span><span class="pill" style="left:62%;top:11%;width:240px;height:24px"></span><span class="pill" style="left:74%;top:44%;width:170px;height:18px"></span><span class="pill" style="left:12%;top:52%;width:220px;height:22px"></span><span class="pill" style="left:38%;top:74%;width:260px;height:26px"></span><span class="pill" style="left:70%;top:86%;width:180px;height:20px"></span></div><div class="space-bg__dots"><span class="dot" style="left:13.44%;top:83.43%;--s:2.08px;--c:#ffb703;--o:0.79;--d:8.5s;--delay:-1.4s"></span><span class="dot" style="left:4.21%;top:67.8%;--s:2.04px;--c:#22d3ee;--o:0.67;--d:9.6s;--delay:-8.8s"></span><span class="dot" style="left:85.75%;top:85.88%;--s:1.69px;--c:#5eead4;--o:0.75;--d:8s;--delay:-6.6s"></span><span class="dot" style="left:39.67%;top:28.73%;--s:1.07px;--c:#19e3cf;--o:0.68;--d:9.2s;--delay:-9.3s"></span><span class="dot" style="left:85.36%;top:18.55%;--s:2.16px;--c:#19e3cf;--o:0.89;--d:9.2s;--delay:-1.4s"></span><span class="dot" style="left:48.79%;top:75.98%;--s:1.97px;--c:#19e3cf;--o:0.72;--d:5.4s;--delay:-4s"></span><span class="dot" style="left:94%;top:51.31%;--s:1.19px;--c:#ffc933;--o:0.74;--d:7.2s;--delay:-5.5s"></span><span class="dot" style="left:74.11%;top:44.53%;--s:2.48px;--c:#2ee6d6;--o:0.77;--d:5.3s;--delay:-1.7s"></span><span class="dot" style="left:24.94%;top:11.76%;--s:1.61px;--c:#22d3ee;--o:0.86;--d:9.4s;--delay:-8.9s"></span><span class="dot" style="left:19.36%;top:71.18%;--s:2.28px;--c:#ffc83d;--o:0.52;--d:9.1s;--delay:-9.2s"></span><span class="dot" style="left:79.2%;top:65.34%;--s:2.49px;--c:#5eead4;--o:0.75;--d:9.4s;--delay:-8.7s"></span><span class="dot" style="left:46.29%;top:1.82%;--s:1.97px;--c:#5eead4;--o:0.59;--d:8.5s;--delay:-2.1s"></span><span class="dot" style="left:40.97%;top:82.98%;--s:1.33px;--c:#ffd75e;--o:0.81;--d:8s;--delay:-6.1s"></span><span class="dot" style="left:36.49%;top:76.97%;--s:1.04px;--c:#19e3cf;--o:0.62;--d:5.4s;--delay:-5.3s"></span><span class="dot" style="left:73.41%;top:30.96%;--s:1.86px;--c:#00d6c4;--o:0.87;--d:5.7s;--delay:-6.5s"></span><span class="dot" style="left:38.24%;top:48.53%;--s:1.48px;--c:#00d6c4;--o:0.89;--d:5.2s;--delay:-6s"></span><span class="dot" style="left:31.45%;top:32.84%;--s:2.6px;--c:#00d6c4;--o:0.65;--d:8.2s;--delay:-0.3s"></span><span class="dot" style="left:90.67%;top:16.49%;--s:1.73px;--c:#ffc83d;--o:0.51;--d:7.4s;--delay:-5.6s"></span><span class="dot" style="left:56.02%;top:67.02%;--s:1.56px;--c:#ffd75e;--o:0.62;--d:8.4s;--delay:-10s"></span><span class="dot" style="left:48.69%;top:87.45%;--s:2.78px;--c:#2ee6d6;--o:0.55;--d:8.9s;--delay:-1.7s"></span><span class="dot" style="left:70.58%;top:3.44%;--s:1.71px;--c:#5eead4;--o:0.56;--d:5.7s;--delay:-1s"></span><span class="dot" style="left:36.2%;top:89.97%;--s:1.01px;--c:#22d3ee;--o:0.67;--d:7.6s;--delay:-3.1s"></span><span class="dot" style="left:77.2%;top:84.12%;--s:2.46px;--c:#2ee6d6;--o:0.86;--d:5.5s;--delay:-7.8s"></span><span class="dot" style="left:8.97%;top:71.33%;--s:1.73px;--c:#00d6c4;--o:0.76;--d:4.9s;--delay:-8s"></span><span class="dot" style="left:7.2%;top:12.4%;--s:2.27px;--c:#ffd75e;--o:0.59;--d:5.1s;--delay:-1.4s"></span><span class="dot" style="left:88.06%;top:26.6%;--s:1.87px;--c:#22d3ee;--o:0.72;--d:9.9s;--delay:-5.8s"></span><span class="dot" style="left:73.07%;top:20.44%;--s:2.15px;--c:#2ee6d6;--o:0.53;--d:6.5s;--delay:-8.1s"></span><span class="dot" style="left:31.88%;top:92.28%;--s:2.36px;--c:#19e3cf;--o:0.69;--d:7.5s;--delay:-0.2s"></span><span class="dot" style="left:57.65%;top:22.66%;--s:1.98px;--c:#ffc83d;--o:0.49;--d:7.8s;--delay:-5.5s"></span><span class="dot" style="left:5.51%;top:19.85%;--s:2.28px;--c:#2ee6d6;--o:0.71;--d:9.5s;--delay:-8.2s"></span><span class="dot" style="left:22.59%;top:73.25%;--s:1.47px;--c:#ffc933;--o:0.79;--d:9s;--delay:-0.5s"></span><span class="dot" style="left:33.94%;top:93.93%;--s:2.16px;--c:#ffc83d;--o:0.67;--d:8.2s;--delay:-6.9s"></span><span class="dot" style="left:24.49%;top:84.62%;--s:1.77px;--c:#ffc83d;--o:0.86;--d:6.3s;--delay:-4.4s"></span><span class="dot" style="left:90.23%;top:58.6%;--s:2.01px;--c:#19e3cf;--o:0.65;--d:7.5s;--delay:-3.2s"></span><span class="dot" style="left:57.47%;top:51.46%;--s:2.51px;--c:#00d6c4;--o:0.85;--d:6.9s;--delay:-1.8s"></span><span class="dot" style="left:9.42%;top:4.64%;--s:2.14px;--c:#5eead4;--o:0.9;--d:7.9s;--delay:-0.9s"></span><span class="dot" style="left:10.43%;top:55.8%;--s:2.7px;--c:#ffd75e;--o:0.66;--d:4.3s;--delay:-1.3s"></span><span class="dot" style="left:94.25%;top:93.59%;--s:2.57px;--c:#19e3cf;--o:0.74;--d:4.6s;--delay:-2s"></span><span class="dot" style="left:13.45%;top:86.63%;--s:2.64px;--c:#2ee6d6;--o:0.48;--d:8.1s;--delay:-1.7s"></span><span class="dot" style="left:22.89%;top:52.75%;--s:1.6px;--c:#ffc83d;--o:0.63;--d:9.6s;--delay:-0.6s"></span><span class="dot" style="left:56.92%;top:77.29%;--s:2.31px;--c:#2ee6d6;--o:0.61;--d:9.6s;--delay:-9.7s"></span><span class="dot" style="left:92.99%;top:98.78%;--s:2.36px;--c:#22d3ee;--o:0.75;--d:5.8s;--delay:-1.5s"></span><span class="dot" style="left:45.49%;top:85.98%;--s:2.5px;--c:#ffc933;--o:0.57;--d:6.7s;--delay:-9.9s"></span><span class="dot" style="left:4.45%;top:73.63%;--s:2.26px;--c:#5eead4;--o:0.67;--d:9.5s;--delay:-9s"></span><span class="dot" style="left:96.36%;top:23.39%;--s:1.82px;--c:#00d6c4;--o:0.83;--d:6.4s;--delay:-0.7s"></span><span class="dot" style="left:5.85%;top:10.69%;--s:2.54px;--c:#ffc83d;--o:0.7;--d:6.8s;--delay:-2.6s"></span></div><div class="space-bg__stars"><span class="star star--glow" style="left:78.84%;top:75.59%;--s:11.9px;--c:#ffd54a;--o-min:0.18;--o-max:0.73;--d:6.4s;--delay:-5s"></span><span class="star" style="left:74.91%;top:49.99%;--s:11.9px;--c:#ffc933;--o-min:0.22;--o-max:0.85;--d:5.7s;--delay:-6.4s"></span><span class="star" style="left:71.41%;top:82.02%;--s:10.5px;--c:#ffc83d;--o-min:0.3;--o-max:0.88;--d:4.8s;--delay:-6.7s"></span><span class="star" style="left:40.14%;top:25.79%;--s:8.5px;--c:#ffc83d;--o-min:0.28;--o-max:0.87;--d:6.7s;--delay:-1s"></span><span class="star star--glow" style="left:14.2%;top:50.29%;--s:12.5px;--c:#ffb703;--o-min:0.17;--o-max:0.76;--d:6.6s;--delay:-0.2s"></span><span class="star" style="left:58.28%;top:24.76%;--s:11.7px;--c:#2ee6d6;--o-min:0.24;--o-max:0.77;--d:3.6s;--delay:-6.1s"></span><span class="star" style="left:21.57%;top:53.01%;--s:12px;--c:#ffd54a;--o-min:0.23;--o-max:0.8;--d:6.4s;--delay:-1.7s"></span><span class="star" style="left:79.06%;top:91.34%;--s:12.3px;--c:#ffd75e;--o-min:0.14;--o-max:0.79;--d:7.1s;--delay:-4.5s"></span><span class="star star--glow" style="left:67.91%;top:72.63%;--s:11.2px;--c:#2ee6d6;--o-min:0.23;--o-max:0.96;--d:7.2s;--delay:-5.8s"></span><span class="star" style="left:76.29%;top:62.87%;--s:12.4px;--c:#a5f3fc;--o-min:0.25;--o-max:0.97;--d:4.4s;--delay:-3.7s"></span><span class="star" style="left:90.01%;top:86.17%;--s:9.7px;--c:#ffd75e;--o-min:0.23;--o-max:0.95;--d:4.2s;--delay:-3.1s"></span><span class="star" style="left:2.05%;top:90.91%;--s:9.7px;--c:#ffc83d;--o-min:0.27;--o-max:0.93;--d:4.5s;--delay:-6.1s"></span><span class="star star--glow" style="left:52.58%;top:4.19%;--s:12px;--c:#67e8f9;--o-min:0.21;--o-max:0.82;--d:5.8s;--delay:-0.3s"></span><span class="star" style="left:46.59%;top:44.28%;--s:11.1px;--c:#ffe08a;--o-min:0.24;--o-max:0.79;--d:6.6s;--delay:-5.8s"></span><span class="star" style="left:41.14%;top:79.46%;--s:14.5px;--c:#ffe08a;--o-min:0.28;--o-max:0.79;--d:5.9s;--delay:-3.8s"></span><span class="star" style="left:11.55%;top:87.63%;--s:10.1px;--c:#ffd54a;--o-min:0.17;--o-max:0.99;--d:3.7s;--delay:-3.8s"></span><span class="star star--glow" style="left:6.34%;top:29.24%;--s:8.5px;--c:#ffb703;--o-min:0.28;--o-max:0.77;--d:4.3s;--delay:-0.5s"></span><span class="star" style="left:93.6%;top:54.96%;--s:14.1px;--c:#ffe08a;--o-min:0.27;--o-max:0.75;--d:7s;--delay:-5.4s"></span></div><div class="space-bg__planets"><div class="planet planet--craters planet--cap" style="--x:6%;--y:12%;--size:76px;--c1:#1fb2ba;--c2:#10808a;--c3:#0a5560;--glow:rgba(34, 211, 238, 0.35);--float:11s;--amp:10px;--sway:15s;--sway-deg:4deg;--spin:90s;--delay:-0s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--banded" style="--x:84%;--y:16%;--size:56px;--c1:#f6e3b4;--c2:#d9b878;--c3:#b08a4f;--glow:rgba(255, 200, 90, 0.28);--float:9s;--amp:9px;--sway:13s;--sway-deg:5deg;--spin:80s;--delay:-2s;--ring:#e9d3a0;--tilt:-18deg"><span class="planet__ring planet__ring--back"></span><div class="planet__body"><div class="planet__surface"></div></div><span class="planet__ring planet__ring--front"></span></div><div class="planet planet--craters" style="--x:92%;--y:44%;--size:30px;--c1:#e07b39;--c2:#c1440e;--c3:#7d2a08;--glow:rgba(255, 110, 60, 0.3);--float:8s;--amp:6px;--sway:12s;--sway-deg:4deg;--spin:75s;--delay:-3s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--banded" style="--x:4%;--y:62%;--size:68px;--c1:#f4e1c0;--c2:#d8a468;--c3:#a8562c;--glow:rgba(255, 170, 90, 0.28);--float:13s;--amp:12px;--sway:18s;--sway-deg:3deg;--spin:100s;--delay:-5s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--plain" style="--x:88%;--y:70%;--size:38px;--c1:#3fae55;--c2:#1d70c2;--c3:#e8f6ff;--glow:rgba(90, 170, 255, 0.3);--float:7.5s;--amp:7px;--sway:11s;--sway-deg:5deg;--spin:60s;--delay:-1s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--plain" style="--x:46%;--y:90%;--size:34px;--c1:#f6dca0;--c2:#e8b86a;--c3:#c98a3c;--glow:rgba(255, 200, 120, 0.28);--float:10s;--amp:8px;--sway:16s;--sway-deg:4deg;--spin:85s;--delay:-4s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--banded planet--hide-sm" style="--x:60%;--y:7%;--size:28px;--c1:#8bbcf5;--c2:#3a7bd5;--c3:#1f4fa0;--glow:rgba(90, 150, 255, 0.3);--float:6.5s;--amp:5px;--sway:9s;--sway-deg:5deg;--spin:55s;--delay:-6s"><div class="planet__body"><div class="planet__surface"></div></div></div><div class="planet planet--plain planet--hide-sm" style="--x:22%;--y:86%;--size:40px;--c1:#5eead4;--c2:#1fc3d6;--c3:#0e8fa3;--glow:rgba(34, 211, 238, 0.4);--float:8s;--amp:8px;--sway:12s;--sway-deg:5deg;--spin:70s;--delay:-2s;--ring:#8ff0e6;--tilt:16deg"><span class="planet__ring planet__ring--back"></span><div class="planet__body"><div class="planet__surface"></div></div><span class="planet__ring planet__ring--front"></span></div><div class="planet planet--craters planet--hide-sm" style="--x:24%;--y:36%;--size:22px;--c1:#b9b2a8;--c2:#8d867c;--c3:#5f5a52;--glow:rgba(200, 190, 170, 0.2);--float:6s;--amp:5px;--sway:9s;--sway-deg:4deg;--spin:50s;--delay:-7s"><div class="planet__body"><div class="planet__surface"></div></div></div></div></div>
+<!-- Sticky navigation wrapper -->
+<header class="site-header">
+
+    <!-- TOP NAVBAR -->
+    <nav class="top-navbar" aria-label="Main header">
+        <div class="top-navbar-inner">
+
+            <!-- ABCya STYLE LOGO IN NAVBAR -->
+            <a href="#home" class="brand-abcya-logo" aria-label="NovaPlay Home">
+                <span class="logo-cluster cluster-nova">
+                    <span class="bubble-char char-n">N</span>
+                    <span class="bubble-char char-o">O</span>
+                    <span class="bubble-char char-v">V</span>
+                    <span class="bubble-char char-a1">A</span>
+                </span>
+                <span class="logo-cluster cluster-play">
+                    <span class="bubble-char char-p">P</span>
+                    <span class="bubble-char char-l">L</span>
+                    <span class="bubble-char char-a2">A</span>
+                    <span class="bubble-char char-y">Y</span>
+                </span>
+            </a>
+
+            <!-- Search -->
+            <form class="search-form" id="searchForm" role="search">
+                <label class="visually-hidden" for="siteSearch">
+                    Search games, subjects and worksheets
+                </label>
+
+                <input
+                    type="search"
+                    id="siteSearch"
+                    class="search-input"
+                    placeholder="Search games, subjects and worksheets..."
+                    autocomplete="off"
+                >
+
+                <button class="search-button" type="submit"
+                        aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+
+            <!-- Desktop login -->
+            <a href="#login" class="login-button">
+                <i class="fa-regular fa-user"></i>
+                <span>Log in</span>
+            </a>
+
+            <!-- Mobile/tablet controls -->
+            <div class="mobile-controls">
+                <button
+                    type="button"
+                    class="mobile-icon-button"
+                    id="mobileSearchButton"
+                    aria-label="Open search"
+                    aria-expanded="false"
+                    aria-controls="mobileSearchPanel">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="mobile-icon-button"
+                    id="menuOpenButton"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="menuDrawer">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile search panel -->
+        <div class="mobile-search-panel" id="mobileSearchPanel" hidden>
+            <form class="mobile-search-form" id="mobileSearchForm" role="search">
+                <label class="visually-hidden" for="mobileSiteSearch">
+                    Search games, subjects and worksheets
+                </label>
+
+                <input
+                    type="search"
+                    id="mobileSiteSearch"
+                    placeholder="Search games, subjects and worksheets..."
+                >
+
+                <button type="submit" aria-label="Submit search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- SECOND NAVBAR (Tabs Centered) -->
+    <nav class="bottom-navbar" aria-label="Website navigation">
+        <div class="bottom-navbar-inner">
+
+            <ul class="nav-tabs-list">
+                <li><a class="nav-tab" href="nv_sections.html">Home</a></li>
+                                <li><a class="nav-tab" href="about.html">About</a></li>
+                <li><a class="nav-tab" href="#games">Games</a></li>
+                <li><a class="nav-tab active" href="worksheets.html" aria-current="page">Worksheets</a></li>
+                <li><a class="nav-tab" href="#ai-tutor">AI Tutor</a></li>
+                <li><a class="nav-tab" href="#rewards">Rewards</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+</header>
+
+<!-- Mobile side drawer -->
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+<aside
+    class="menu-drawer"
+    id="menuDrawer"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    inert>
+
+    <div class="drawer-header">
+        <a href="#home" class="brand-abcya-logo drawer-brand" aria-label="NovaPlay Home">
+            <span class="logo-cluster cluster-nova">
+                <span class="bubble-char char-n">N</span>
+                <span class="bubble-char char-o">O</span>
+                <span class="bubble-char char-v">V</span>
+                <span class="bubble-char char-a1">A</span>
+            </span>
+            <span class="logo-cluster cluster-play">
+                <span class="bubble-char char-p">P</span>
+                <span class="bubble-char char-l">L</span>
+                <span class="bubble-char char-a2">A</span>
+                <span class="bubble-char char-y">Y</span>
+            </span>
+        </a>
+
+        <button
+            type="button"
+            id="menuCloseButton"
+            class="drawer-close"
+            aria-label="Close navigation menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="drawer-content">
+        <p class="drawer-label">EXPLORE NOVA PLAY</p>
+
+        <a href="nv_sections.html" class="drawer-link">
+            <i class="fa-solid fa-house"></i> Home
+        </a>
+        <a href="about.html" class="drawer-link">
+            <i class="fa-solid fa-gamepad"></i> About
+        </a>
+        <a href="#subjects" class="drawer-link">
+            <i class="fa-solid fa-book-open"></i> Subjects
+        </a>
+        <a href="#grades" class="drawer-link">
+            <i class="fa-solid fa-graduation-cap"></i> Grades
+        </a>
+        <a href="worksheets.html" class="drawer-link" aria-current="page">
+            <i class="fa-solid fa-file-lines"></i> Worksheets
+        </a>
+        <a href="#ai-tutor" class="drawer-link">
+            <i class="fa-solid fa-robot"></i> AI Tutor
+        </a>
+        <a href="#rewards" class="drawer-link">
+            <i class="fa-solid fa-trophy"></i> Rewards
+        </a>
+
+        <a href="#login" class="drawer-login">
+            <i class="fa-regular fa-user"></i> Log in
+        </a>
+    </div>
+</aside>
+
+ <!-- index.html se copy karein: <div class="space-bg"> ... </div> -->
+    <!-- index.html se copy karein: <header class="site-header"> ... </header> (About ki jagah Games tab ko "active" class dein) -->
+    <!-- index.html se copy karein: mobile drawer (.drawer-overlay + aside.menu-drawer) -->
+
+
+<main class="nv-ws-player-page" id="worksheet-player"><section class="nv-ws-player-shell"><a class="nv-ws-back-link" href="worksheets.html"><i class="fa-solid fa-arrow-left"></i> Back to Worksheets</a><div class="nv-ws-player-heading"><span class="nv-ws-eyebrow">NOVA PLAY • YOUR LEARNING SPACE</span><h1 id="playerTitle">Loading worksheet...</h1><p id="playerMeta"></p></div><div class="nv-ws-player-tools"><button type="button" id="playerSave"><i class="fa-regular fa-floppy-disk"></i> Save My Work</button><button type="button" id="playerPrint"><i class="fa-solid fa-print"></i> Print Worksheet</button><button type="button" id="playerPdf"><i class="fa-solid fa-file-pdf"></i> Download PDF</button><button type="button" id="playerAnswerPdf"><i class="fa-solid fa-key"></i> Teacher Answer Guide</button></div><section class="nv-ws-player-card" id="playerCard"><div class="nv-ws-player-progress"><span id="playerProgressBar"></span></div><div class="nv-ws-player-status"><strong id="playerQuestionCount">Activities</strong><span id="playerStudent"></span></div><div class="nv-ws-student-paper"><div class="nv-ws-paper-brand">NOVAPLAY • LEARN THROUGH PLAY</div><div class="nv-ws-student-fields"><label>Student Name <span id="playerStudentName"></span></label><label>Date <span>________________________</span></label><label>Class <span id="playerClass"></span></label></div><div id="playerQuestion"></div></div><div class="nv-ws-player-navigation"><button type="button" id="playerSubmit">Submit Completed Worksheet</button></div></section><div id="playerResult" class="nv-ws-player-result" hidden></div></section></main>
+<!-- ===== NOVAPLAY: Footer ===== -->
+<footer class="nv-footer" id="footer">
+
+    <div class="nv-footer__top">
+        <div class="nv-footer__wrap">
+            <a href="#home" class="brand-abcya-logo nv-footer__logo" aria-label="NovaPlay Home">
+                <span class="logo-cluster cluster-nova">
+                    <span class="bubble-char char-n">N</span>
+                    <span class="bubble-char char-o">O</span>
+                    <span class="bubble-char char-v">V</span>
+                    <span class="bubble-char char-a1">A</span>
+                </span>
+                <span class="logo-cluster cluster-play">
+                    <span class="bubble-char char-p">P</span>
+                    <span class="bubble-char char-l">L</span>
+                    <span class="bubble-char char-a2">A</span>
+                    <span class="bubble-char char-y">Y</span>
+                </span>
+            </a>
+
+            <p class="nv-footer__tagline">The Leader in Educational Games for Kids!</p>
+
+            <p class="nv-footer__featured-label">Featured in</p>
+            <ul class="nv-footer__featured" aria-label="Featured in">
+
+    <li class="nv-feat nv-feat--nyt" aria-label="The New York Times">
+        <span>The</span>
+        <span>New York</span>
+        <span>Times</span>
+    </li>
+
+    <li class="nv-feat nv-feat--apple" aria-label="Apple">
+        <i class="fa-brands fa-apple" aria-hidden="true"></i>
+    </li>
+
+    <li class="nv-feat nv-feat--usa" aria-label="USA Today">
+        <span class="nv-usa__circle" aria-hidden="true"></span>
+        <span class="nv-usa__text" aria-hidden="true"><b>USA</b><b>TODAY</b></span>
+    </li>
+
+    <li class="nv-feat nv-feat--parents" aria-label="Parents">Parents</li>
+
+    <li class="nv-feat nv-feat--scholastic" aria-label="Scholastic">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+        <span class="nv-sch__bar" aria-hidden="true">SCHOLASTIC</span>
+    </li>
+
+    <li class="nv-feat nv-feat--fox" aria-label="Fox News">
+        <span class="nv-fox__box" aria-hidden="true">
+            <b>FOX</b>
+            <i>NEWS</i>
+        </span>
+    </li>
+
+</ul>
+
+        </div>
+    </div>
+
+    <div class="nv-footer__main">
+        <div class="nv-footer__wrap">
+            <div class="nv-footer__cols">
+
+                <nav class="nv-footer__col" aria-label="Our content">
+                    <h3 class="nv-footer__heading">Our Content</h3>
+                    <ul>
+                        <li><a href="#games">All Games</a></li>
+                        <li><a href="#grades">Class 1 Games</a></li>
+                        <li><a href="#grades">Class 2 Games</a></li>
+                        <li><a href="#grades">Class 3 Games</a></li>
+                        <li><a href="#grades">Class 4 Games</a></li>
+                        <li><a href="#grades">Class 5 Games</a></li>
+                        <li><a href="#grades">Class 6 Games</a></li>
+                        <li><a href="#grades">Class 7 Games</a></li>
+                        <li><a href="#worksheets">Worksheets</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="nv-footer__col" aria-label="Parents and teachers">
+                    <h3 class="nv-footer__heading">Parents &amp; Teachers</h3>
+                    <ul>
+                        <li><a href="#rewards">Rewards</a></li>
+                        <li><a href="#ai-tutor">AI Tutor</a></li>
+                        <li><a href="#stories">Stories</a></li>
+                        <li><a href="#about">About NovaPlay</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="nv-footer__col" aria-label="Help">
+                    <h3 class="nv-footer__heading">Help</h3>
+                    <ul>
+                        <li><a href="#login">Log In</a></li>
+                        <li><a href="#login">Join Now</a></li>
+                        <li><a href="#faqs">FAQs</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="nv-footer__col" aria-label="About NovaPlay">
+                    <h3 class="nv-footer__heading">About NovaPlay</h3>
+                    <ul>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#team">Meet the Team</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#terms">Terms of Use</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="nv-footer__bottom">
+                <ul class="nv-footer__social" aria-label="Follow NovaPlay">
+                    <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+                    <li><a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a></li>
+                    <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                </ul>
+                <p class="nv-footer__copy">&copy; 2026 NovaPlay. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="Nova_core.js"></script><script src="script.js"></script><script src="worksheets-data.js"></script><script>document.addEventListener("DOMContentLoaded",()=>{const st=JSON.parse(localStorage.getItem("novaplay-student")||"null");if(st){const n=document.getElementById("playerStudentName"),c=document.getElementById("playerClass");if(n)n.textContent=st.name;if(c)c.textContent="Class "+st.classLevel;}});</script><script src="worksheet-player.js"></script></body></html>

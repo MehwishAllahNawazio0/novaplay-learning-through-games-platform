@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Animal Count | NovaPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nv_library.css">
+  <link rel="stylesheet" href="nv_discover.css">
+  <link rel="stylesheet" href="nv_mobile.css">
+  <link rel="stylesheet" href="animal-count.css">
+</head>
+<body>
+<main class="ac-app" id="acApp">
+
+  <!-- MAIN ANIMAL COUNTING GAME (visible behind blurred welcome modal) -->
+  <section class="ac-game" id="acGame" aria-label="Little Animal Count Gameplay">
+
+    <!-- Top HUD -->
+    <div class="ac-hud">
+      <div class="ac-hud-left">
+        <span class="ac-pill" id="acStudentBadge"></span>
+        <span class="ac-pill ac-pill--lvl" id="acLevelBadge">Level 1 / 5</span>
+        <div class="ac-prog-wrap" aria-label="Level progress">
+          <span id="acRoundBadge">1 / 5</span>
+          <div class="ac-prog-track"><div class="ac-prog-fill" id="acProgFill"></div></div>
+        </div>
+      </div>
+
+      <div class="ac-hud-right">
+        <span class="ac-score-box" aria-live="polite"><i class="fa-solid fa-star" aria-hidden="true"></i> Score: <b id="acScore">0</b></span>
+        <div class="ac-audio-bar" role="group" aria-label="Audio and mode controls">
+          <button type="button" class="ac-ibtn on" id="acMusicBtn" aria-pressed="true" title="Background Music ON/OFF">
+            <i class="fa-solid fa-music" aria-hidden="true"></i><span>Music</span>
+          </button>
+          <button type="button" class="ac-ibtn on" id="acSfxBtn" aria-pressed="true" title="Sound Effects ON/OFF">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i><span>SFX</span>
+          </button>
+          <button type="button" class="ac-ibtn on" id="acVoiceBtn" aria-pressed="true" title="Voice Instructions ON/OFF">
+            <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>Voice</span>
+          </button>
+          <button type="button" class="ac-ibtn on" id="acGuideBtn" aria-pressed="true" title="Guided Counting ON/OFF">
+            <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><span>Guide</span>
+          </button>
+          <button type="button" class="ac-ibtn" id="acHelpBtn" title="How to play">
+            <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="ac-ibtn" id="acRestartBtn" title="Restart game">
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question & Voice Instruction Bar -->
+    <div class="ac-qbar">
+      <div class="ac-qmain">
+        <button type="button" class="ac-speaker-btn" id="acReplayBtn" aria-label="Replay counting question">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+        </button>
+        <div>
+          <span class="ac-level-name" id="acLevelName">Level 1: Meet the Animals (1–4)</span>
+          <h2 class="ac-question" id="acQuestionText" aria-live="polite">How many elephants can you see?</h2>
+          <small class="ac-voice-note" id="acVoiceNote">Tap each matching animal to count, then tap the right number below!</small>
+        </div>
+      </div>
+      <div class="ac-qactions">
+        <button type="button" class="ac-mini-btn" id="acDemoCountBtn" title="Count matching animals together aloud"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Count Together</button>
+        <button type="button" class="ac-mini-btn" id="acStopVoiceBtn"><i class="fa-solid fa-stop" aria-hidden="true"></i> Stop Voice</button>
+        <button type="button" class="ac-mini-btn" id="acResetCountBtn"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Clear Taps</button>
+      </div>
+    </div>
+
+    <!-- Colourful Illustrated Jungle / Meadow Animal Scene (1 to 20 Animals) -->
+    <div class="ac-scene" id="acScene" role="region" aria-label="Animal counting scene">
+      <div class="ac-sky-decor" aria-hidden="true">
+        <span class="ac-sun"></span>
+        <span class="ac-cloud c1"></span>
+        <span class="ac-cloud c2"></span>
+      </div>
+      <div class="ac-hills" aria-hidden="true"></div>
+
+      <!-- Guided Counting Helper Pill -->
+      <div class="ac-guide-pill" id="acCountBar">
+        Counted so far: <b id="acCountedNum">0</b>
+      </div>
+
+      <!-- Animals Container (populated from real scene data, supports 1-20) -->
+      <div class="ac-animals" id="acAnimals"></div>
+
+      <!-- Feedback Banner -->
+      <div class="ac-feedback" id="acFeedback" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <!-- Large Clear Number Answer Options (1 to 20) -->
+    <div class="ac-answers-wrap">
+      <span class="ac-ans-lbl">Tap the correct number:</span>
+      <div class="ac-options" id="acOptions" role="group" aria-label="Number answer options"></div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- EXACT NOVAPLAY WHITE BLURRED-OVERLAY WELCOME MODAL (with Animal Icon!) -->
+<div class="ac-welcome-ov" id="acWelcome" role="dialog" aria-modal="true" aria-labelledby="acWTitle">
+  <div class="ac-welcome-card">
+    <div class="ac-wicon" aria-hidden="true">
+      <svg viewBox="0 0 72 64" width="60" height="54">
+        <circle cx="36" cy="34" r="24" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+        <circle cx="20" cy="18" r="7" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+        <circle cx="52" cy="18" r="7" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+        <circle cx="36" cy="36" r="17" fill="#fde68a"/>
+        <circle cx="29" cy="33" r="3" fill="#1e1b18"/>
+        <circle cx="43" cy="33" r="3" fill="#1e1b18"/>
+        <polygon points="32,39 40,39 36,44" fill="#78350f"/>
+        <path d="M30,46 Q36,51 42,46" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 id="acWTitle">Welcome to Little Animal Count!</h1>
+    <p class="ac-wdesc">Enter your name and class to count the jungle animals from 1 to 20!</p>
+    <form id="acStartForm" novalidate>
+      <label for="acName"><i class="fa-solid fa-user" aria-hidden="true"></i> Student Name:</label>
+      <input id="acName" type="text" maxlength="30" placeholder="Enter your name" autocomplete="given-name">
+
+      <label for="acGrade"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Select Grade / Class:</label>
+      <select id="acGrade" required>
+        <option value="">Choose your grade</option>
+        <option value="PreK">Pre-K</option>
+        <option value="K">Kindergarten</option>
+        <option value="1">Grade 1</option>
+        <option value="2">Grade 2</option>
+        <option value="3">Grade 3</option>
+        <option value="4">Grade 4</option>
+        <option value="5">Grade 5</option>
+        <option value="6">Grade 6</option>
+        <option value="7">Grade 7</option>
+      </select>
+
+      <div class="ac-werr" id="acWErr" role="alert"></div>
+      <button type="submit" class="ac-wsubmit" id="acStartBtn">
+        Start Challenge! <i class="fa-solid fa-paw" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- LEVEL / GAME COMPLETION MODAL -->
+<div class="ac-overlay" id="acModal" hidden role="dialog" aria-modal="true" aria-labelledby="acMTitle">
+  <div class="ac-modal">
+    <div class="ac-micon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+    <h2 id="acMTitle">Level Complete!</h2>
+    <p id="acMText"></p>
+    <div class="ac-mstats" id="acMStats"></div>
+    <div class="ac-mactions">
+      <button type="button" class="ac-btn ac-btn--primary" id="acNextBtn"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Next Level</button>
+      <button type="button" class="ac-btn ac-btn--ghost-dark" id="acReplayLevelBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Replay Level</button>
+      <a class="ac-btn ac-btn--ghost-dark" href="nv_sections.html#games"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> All Games</a>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY MODAL -->
+<div class="ac-overlay" id="acHelpModal" hidden role="dialog" aria-modal="true" aria-labelledby="acHTitle">
+  <div class="ac-modal">
+    <h2 id="acHTitle">How to Play Little Animal Count</h2>
+    <ul class="ac-hlist">
+      <li><b>1. Listen to the Question:</b> Check if it asks for <b>all animals</b> or <b>one kind of animal</b> (from <b>1 to 20</b>!).</li>
+      <li><b>2. Tap Each Animal:</b> Nova counts aloud <b>"One, Two, Three..."</b> without double-counting. Or tap <b>Count Together</b> for help!</li>
+      <li><b>3. Choose the Number:</b> Tap the matching number button below the picture.</li>
+    </ul>
+    <p class="ac-hkeys">Keyboard: <b>Space</b> (Hear question) • Tap any animal or number button.</p>
+    <button type="button" class="ac-btn ac-btn--primary" id="acHelpClose" style="width:100%;justify-content:center">Got it!</button>
+  </div>
+</div>
+
+<script src="nv_shell.js"></script>
+<script src="animal-count.js"></script>
+</body>
+</html>

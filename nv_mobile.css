@@ -1,0 +1,122 @@
+/* ==========================================================
+   NOVAPLAY — Mobile fixes
+   A) Featured Games: mobile par 2x2 grid ki jagah slider + side buttons
+   B) Browse Our Library (grade badges): mobile / tablet responsive
+   Isay nv-library.css aur nv-discover.css ke BAAD link karein.
+   ========================================================== */
+
+/* ---------- A) Featured Games: tablet + mobile = Discover jaisi row ---------- */
+.nv-fs { position: relative; }
+.nv-fs-btn { display: none; }
+
+@media (max-width: 1024px) {
+  .nv-fs { --nv-fs-w: clamp(150px, 19vw, 200px); }
+
+  .nv-fs .nv-grid {
+    display: flex;
+    gap: clamp(14px, 2vw, 22px);
+    padding: 20px 12px 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nv-fs .nv-grid::-webkit-scrollbar { display: none; }
+
+  .nv-fs .nv-grid > li,
+  #nvGameGrid > li {
+    flex: 0 0 var(--nv-fs-w);
+    width: var(--nv-fs-w);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .nv-fs .nv-card-item[hidden] { display: none; }
+
+  /* Picture chhoti (4:3), card ki height Discover jitni */
+  .nv-fs .nv-card__media { aspect-ratio: 4 / 3; }
+  #nvGameGrid img { height: 100%; }
+
+  .nv-fs .nv-card__title { font-size: clamp(0.9rem, 1.6vw, 1rem); }
+
+  .nv-fs-btn {
+    position: absolute;
+    top: calc(50% - 6px);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: clamp(38px, 5vw, 50px);
+    height: clamp(38px, 5vw, 50px);
+    padding: 0;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffd214, #ff9e00);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    box-shadow: 0 4px 0 #b86500, 0 8px 16px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .nv-fs-btn--prev { left: 6px; }
+  .nv-fs-btn--next { right: 6px; }
+  .nv-fs-btn:hover { transform: translateY(-50%) scale(1.1); filter: brightness(1.08); }
+  .nv-fs-btn:active { transform: translateY(-50%) scale(0.95); }
+  .nv-fs-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+}
+
+@media (max-width: 640px) {
+  .nv-fs { --nv-fs-w: 150px; }
+  .nv-fs .nv-grid { gap: 14px; padding: 18px 10px 26px; }
+}
+
+/* ---------- B) Grade badges ---------- */
+@media (max-width: 768px) {
+  .nv-library { overflow-x: clip; }
+
+  .nv-lib {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .nv-lib-title {
+    margin: 0 0 8px;
+    padding: 8px 0;
+    text-align: center;
+  }
+
+  /* 5 badges ek row mein, screen ki width ke hisab se size */
+  .nv-badges {
+    --nv-badge-gap: 10px;
+    --nv-badge: clamp(54px, calc((100vw - 32px - 40px) / 5), 92px);
+    width: 100%;
+    padding: 10px 0;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .nv-badge-row,
+  .nv-badge-row--2 {
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: var(--nv-badge-gap);
+  }
+
+  .nv-badge {
+    flex: 0 0 var(--nv-badge);
+    width: var(--nv-badge);
+    height: var(--nv-badge);
+  }
+
+  /* PRINTABLES text hamesha badge ke beech mein */
+  .nv-badge__label {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: max(7px, calc(var(--nv-badge) * 0.15));
+  }
+}

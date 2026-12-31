@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phonics Pop | NovaPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nv_library.css">
+  <link rel="stylesheet" href="nv_discover.css">
+  <link rel="stylesheet" href="nv_mobile.css">
+  <link rel="stylesheet" href="phonics-pop.css">
+</head>
+<body>
+<main class="pp-app" id="ppApp">
+
+  <!-- MAIN GAME AREA (stays visible behind blurred welcome modal, just like Snowman!) -->
+  <section class="pp-game" id="ppGame" aria-label="Phonics Pop Gameplay">
+
+    <!-- Top Score / Word / Level Card + Audio Controls -->
+    <div class="pp-top-wrap">
+      <div class="pp-score-card">
+        <div class="pp-sc-item"><small>SCORE</small><b id="ppScore">0</b></div>
+        <div class="pp-sc-item"><small>WORD</small><b id="ppWordProg">1/10</b></div>
+        <div class="pp-sc-item"><small>LEVEL</small><b id="ppLevelBadge">Medium</b></div>
+        <div class="pp-sc-item"><small>ACCURACY</small><b id="ppAccuracy">100%</b></div>
+      </div>
+
+      <div class="pp-controls">
+        <span class="pp-who-pill" id="ppStudentBadge"></span>
+        <span class="pp-rainbow-pill" id="ppRainbowBadge" hidden><i class="fa-solid fa-rainbow" aria-hidden="true"></i> Rainbow!</span>
+        <button type="button" class="pp-ibtn on" id="ppMusicBtn" aria-pressed="true" title="Background Music ON/OFF">
+          <i class="fa-solid fa-music" aria-hidden="true"></i><span>Music</span>
+        </button>
+        <button type="button" class="pp-ibtn on" id="ppSfxBtn" aria-pressed="true" title="Sound Effects ON/OFF">
+          <i class="fa-solid fa-bell" aria-hidden="true"></i><span>SFX</span>
+        </button>
+        <button type="button" class="pp-ibtn on" id="ppVoiceBtn" aria-pressed="true" title="Voice ON/OFF">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>Voice</span>
+        </button>
+        <button type="button" class="pp-ibtn pp-ibtn--accent" id="ppSelectBtn" title="Choose level">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Level</span>
+        </button>
+        <button type="button" class="pp-ibtn" id="ppHelpBtn" title="How to play">
+          <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="pp-ibtn" id="ppRestartBtn" title="Restart">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Target Word + Letter Slots (FISH -> [F] [ ] [ ] [ ]) -->
+    <div class="pp-word-panel">
+      <div class="pp-word-head">
+        <button type="button" class="pp-hear-btn" id="ppReplayBtn" aria-label="Hear word and next sound">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+        </button>
+        <div class="pp-word-display" id="ppWordDisplay" aria-live="polite">FISH</div>
+      </div>
+      <div class="pp-slots" id="ppWordSlots" aria-label="Word letter slots"></div>
+      <p class="pp-prompt" id="ppPromptText" aria-live="polite">Pop the matching bubbles in order to spell the word!</p>
+    </div>
+
+    <!-- Floating Bubble Playfield -->
+    <div class="pp-field" id="ppField" role="region" aria-label="Floating letter bubbles playfield">
+      <div class="pp-bubbles" id="ppBubbles"></div>
+      <div class="pp-feedback" id="ppFeedback" role="status" aria-live="polite" hidden></div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- EXACT NOVAPLAY COMPACT WHITE WELCOME MODAL (with Phonics Pop Bubbles Icon!) -->
+<div class="pp-welcome-ov" id="ppWelcome" role="dialog" aria-modal="true" aria-labelledby="ppWTitle">
+  <div class="pp-welcome-card">
+    <div class="pp-wicon" aria-hidden="true" style="background:transparent;width:64px;height:58px">
+      <svg viewBox="0 0 64 58" width="60" height="54">
+        <circle cx="22" cy="34" r="18" fill="#14b8a6" stroke="#0f766e" stroke-width="2.5"/>
+        <circle cx="16" cy="26" r="4.5" fill="rgba(255,255,255,.55)"/>
+        <text x="22" y="40" text-anchor="middle" fill="#fff" font-family="Titan One, sans-serif" font-size="18">A</text>
+        <circle cx="45" cy="22" r="14" fill="#E0680E" stroke="#9a3412" stroke-width="2.5"/>
+        <circle cx="41" cy="16" r="3.5" fill="rgba(255,255,255,.55)"/>
+        <text x="45" y="27" text-anchor="middle" fill="#fff" font-family="Titan One, sans-serif" font-size="14">B</text>
+        <circle cx="44" cy="45" r="9" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+      </svg>
+    </div>
+    <h1 id="ppWTitle">Welcome to Phonics Pop!</h1>
+    <p class="pp-wdesc">Enter your name and class to pop bubbles and spell phonics words!</p>
+    <form id="ppStartForm" novalidate>
+      <label for="ppName"><i class="fa-solid fa-user" aria-hidden="true"></i> Student Name:</label>
+      <input id="ppName" type="text" maxlength="30" placeholder="Enter your name" autocomplete="given-name">
+
+      <label for="ppGrade"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Select Grade / Class:</label>
+      <select id="ppGrade" required>
+        <option value="">Choose your grade</option>
+        <option value="PreK">Pre-K</option>
+        <option value="K">Kindergarten</option>
+        <option value="1">Grade 1</option>
+        <option value="2">Grade 2</option>
+        <option value="3">Grade 3</option>
+        <option value="4">Grade 4</option>
+        <option value="5">Grade 5</option>
+        <option value="6">Grade 6</option>
+        <option value="7">Grade 7</option>
+      </select>
+
+      <div class="pp-werr" id="ppWErr" role="alert"></div>
+      <button type="submit" class="pp-wsubmit" id="ppStartBtn">
+        Start Challenge! <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- LEVEL SELECT MODAL -->
+<div class="pp-overlay" id="ppSelectModal" hidden role="dialog" aria-modal="true" aria-labelledby="ppSTitle">
+  <div class="pp-modal">
+    <h2 id="ppSTitle">Choose Difficulty Level</h2>
+    <p class="pp-msub">Pick a phonics word level to practise:</p>
+    <div class="pp-level-grid" id="ppLevelTabs">
+      <button type="button" class="pp-ltab on" data-lvl="easy"><b>Easy</b><small>3-letter CVC words (CAT, SUN, DOG)</small></button>
+      <button type="button" class="pp-ltab" data-lvl="medium"><b>Medium</b><small>4-letter &amp; digraphs (FISH, SHIP, FROG)</small></button>
+      <button type="button" class="pp-ltab" data-lvl="hard"><b>Hard</b><small>5-letter phonics (TRAIN, SHELL, PLANT)</small></button>
+      <button type="button" class="pp-ltab" data-lvl="mixed"><b>Mixed Challenge</b><small>All 42 words mixed together</small></button>
+    </div>
+    <div class="pp-mactions">
+      <button type="button" class="pp-btn pp-btn--ghost-dark" id="ppSelectClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ROUND COMPLETION MODAL -->
+<div class="pp-overlay" id="ppDoneModal" hidden role="dialog" aria-modal="true" aria-labelledby="ppDoneTitle">
+  <div class="pp-modal">
+    <div class="pp-micon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+    <h2 id="ppDoneTitle">Level Complete!</h2>
+    <p id="ppDoneText"></p>
+    <div class="pp-mstats" id="ppDoneStats"></div>
+    <div class="pp-mactions">
+      <button type="button" class="pp-btn pp-btn--primary" id="ppNextRoundBtn"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Next Level</button>
+      <button type="button" class="pp-btn pp-btn--ghost-dark" id="ppReplayRoundBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Play Again</button>
+      <a class="pp-btn pp-btn--ghost-dark" href="nv_sections.html#games"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> All Games</a>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY MODAL -->
+<div class="pp-overlay" id="ppHelpModal" hidden role="dialog" aria-modal="true" aria-labelledby="ppHTitle">
+  <div class="pp-modal">
+    <h2 id="ppHTitle">How to Play Phonics Pop</h2>
+    <ul class="pp-hlist">
+      <li><b>1. Look &amp; Listen:</b> See the target word (for example, <b>FISH</b>) and listen to the word &amp; sound.</li>
+      <li><b>2. Check the Active Box:</b> The highlighted dashed box shows which letter/sound to pop next.</li>
+      <li><b>3. Pop the Matching Bubble:</b> Tap or click the floating bubble with that letter!</li>
+      <li><b>4. Rainbow Reward:</b> Keep accuracy above <b>95%</b> to unlock shimmering <b>Rainbow Bubbles</b>!</li>
+    </ul>
+    <p class="pp-hkeys">Keyboard: <b>Space</b> (Hear word), <b>A–Z</b> (Pop matching letter), <b>Tab + Enter</b> (Pop bubble).</p>
+    <button type="button" class="pp-btn pp-btn--primary" id="ppHelpClose" style="width:100%;justify-content:center">Got it!</button>
+  </div>
+</div>
+
+<script src="nv_shell.js"></script>
+<script src="phonics-pop.js"></script>
+</body>
+</html>

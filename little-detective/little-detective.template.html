@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Detective Mystery | NovaPlay</title>
+{{HEAD}}
+<link rel="stylesheet" href="little-detective.css">
+</head>
+<body>
+{{BG}}
+{{HEADER}}
+<main class="ld" id="game">
+  <header class="bar">
+    <h2 id="title">Little Detective</h2>
+    <span id="status"></span>
+    <button id="hint"></button>
+    <button id="sound" aria-pressed="true">🔊 Sound on</button>
+    <button id="music" aria-pressed="true">🎵 Music on</button>
+    <button id="restart">↻ Restart level</button>
+    <button id="exit">Exit</button>
+  </header>
+  <p id="message" role="status"></p>
+  <div class="scenes">
+    <figure><figcaption>Picture A</figcaption><svg id="a" viewBox="0 0 1344 756" role="img" aria-label="Original picture"></svg></figure>
+    <figure><figcaption>Picture B: find the differences</figcaption><svg id="b" viewBox="0 0 1344 756" aria-label="Changed picture"></svg></figure>
+  </div>
+  <section class="notebook"><h3>📒 Detective Notebook</h3><ul id="clues"></ul></section>
+</main>
+<div class="ld">
+<div id="welcome" class="overlay">
+  <form class="ld-card" id="form">
+    <div class="icon" aria-hidden="true">🕵️</div>
+    <h1>Welcome, Little Detective!</h1>
+    <p>Enter your name and class to start your first mystery!</p>
+    <label for="name">👤 Student Name:</label>
+    <input id="name" maxlength="30" required>
+    <label for="grade">🎓 Select Grade / Class:</label>
+    <select id="grade" required>
+      <option value="">Choose class</option><option>Class 5</option><option>Class 6</option><option>Class 7</option>
+    </select>
+    <button class="start">Start Game 🔍</button>
+  </form>
+</div>
+<div id="win" class="overlay" hidden><div class="ld-card"><div class="icon" id="stars"></div><h1 id="winTitle"></h1><p id="winText"></p><button class="start" id="next"></button></div></div>
+</div>
+{{FOOTER}}
+<script src="levels.js"></script>
+<script src="little-detective.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+/* ==========================================================
+   NOVAPLAY — Featured Games + Browse Our Library
+   Sections ka koi background nahi (space bg nazar aaye)
+   ========================================================== */
+
+:root {
+  /* Colors */
+  --nv-card: #1cc3a6;
+  --nv-card-hover: #19d4b4;
+  --nv-free: #8dc63f;
+  --nv-text: #ffffff;
+  --nv-muted: rgba(255, 255, 255, 0.75);
+  --nv-focus: #ffd54a;
+
+  /* Type */
+  --nv-font: 'Fredoka', system-ui, sans-serif;
+  --nv-display: 'Titan One', 'Fredoka', sans-serif;
+
+  /* Shape / spacing */
+  --nv-radius: 12px;
+  --nv-gap: clamp(12px, 1.8vw, 22px);
+  --nv-max: 1080px;
+
+  /* Badges */
+  --nv-badge: clamp(90px, 9vw, 115px);
+  --nv-badge-gap: clamp(14px, 2.2vw, 26px);
+}
+
+/* ---------- Section shell (transparent) ---------- */
+.nv-section {
+  background: transparent;
+  padding: clamp(28px, 5vw, 56px) 16px;
+  scroll-margin-top: 140px; /* sticky double navbar ke neeche na chhupe */
+}
+
+.nv-wrap {
+  max-width: var(--nv-max);
+  margin: 0 auto;
+}
+
+/* ---------- Heading ---------- */
+.nv-heading {
+  margin: 0;
+  font-family: var(--nv-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  color: var(--nv-text);
+  letter-spacing: 0.5px;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.nv-note {
+  margin: 4px 0 22px;
+  font-family: var(--nv-font);
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.3vw, 1rem);
+  color: var(--nv-muted);
+}
+
+/* ---------- Grid ---------- */
+.nv-grid {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--nv-gap);
+}
+
+.nv-card-item[hidden] { display: none; }
+
+/* ---------- Card ---------- */
+.nv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 4px 4px 10px;
+  border-radius: var(--nv-radius);
+  background: var(--nv-card);
+  color: var(--nv-text);
+  text-decoration: none;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.nv-card:hover,
+.nv-card:focus-visible {
+  color: var(--nv-text);
+  background: var(--nv-card-hover);
+  transform: translateY(-6px);
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.4);
+}
+
+.nv-card:focus-visible {
+  outline: 3px solid var(--nv-focus);
+  outline-offset: 3px;
+}
+
+.nv-card__media {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: calc(var(--nv-radius) - 4px);
+  background: rgba(0, 0, 0, 0.15); /* image load hone tak placeholder */
+}
+
+.nv-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.nv-card:hover .nv-card__media img { transform: scale(1.06); }
+
+.nv-card__title {
+  flex: 1;
+  margin: 10px 6px 0;
+  font-family: var(--nv-font);
+  font-weight: 900;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.15;
+}
+
+.nv-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 12px 6px 0;
+  font-family: var(--nv-font);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.nv-card__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.72rem;
+}
+
+/* FREE badge */
+.nv-free {
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--nv-free);
+  color: #fff;
+  font: 700 0.62rem/1 var(--nv-font);
+  transform: rotate(-12deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Browse Our Library ---------- */
+.nv-lib {
+  width: fit-content;
+  max-width: 100%;
+
+}
+
+.nv-lib-title {
+  margin: 0 0 14px;
+  font-family: var(--nv-display);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  color: var(--nv-text);
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  padding: 10px;
+  margin-left: -75px;
+}
+
+.nv-badges {
+  display: flex;
+  padding: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.nv-badge-row {
+  display: flex;
+  gap: var(--nv-badge-gap);
+}
+
+/* Staggered 2nd row (ABCya jaisa) */
+.nv-badge-row--2 {
+  margin-left: calc((var(--nv-badge) + var(--nv-badge-gap)) * 1.5);
+}
+
+.nv-badge {
+  display: block;
+  width: var(--nv-badge);
+  height: var(--nv-badge);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.nv-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.4));
+}
+
+.nv-badge:hover,
+.nv-badge:focus-visible {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.nv-badge:focus-visible {
+  outline: 3px solid var(--nv-focus);
+  outline-offset: 4px;
+}
+
+.nv-badge[aria-pressed="true"] {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px #fff, 0 0 22px 4px rgba(255, 213, 74, 0.6);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .nv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .nv-lib { width: auto; }
+  .nv-lib-title { text-align: center; }
+  .nv-badges,
+  .nv-badge-row { align-items: center; }
+  .nv-badges { gap: var(--nv-badge-gap); }
+  .nv-badge-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  .nv-badge-row--2 { margin-left: 0; }
+}
+
+@media (max-width: 560px) {
+  :root { --nv-gap: 16px; }
+  .nv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nv-heading,
+  .nv-note { text-align: center; }
+  .nv-card__meta { font-size: 0.75rem; }
+}
+
+@media (max-width: 360px) {
+  :root { --nv-badge: 72px; }
+  .nv-card__title { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-card,
+  .nv-card__media img,
+  .nv-badge { transition: none; }
+}
+
+
+
+
+
+
+
+
+
+
+/* Increase Featured Games card height */
+#nvGameGrid {
+    align-items: stretch;
+}
+
+#nvGameGrid > li {
+    min-height: 250px;
+}
+
+/* Increase image area */
+#nvGameGrid img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+
+
+/* Center Featured Games heading and description */
+.nv-featured .nv-heading,
+.nv-featured .nv-note {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nv-featured .nv-note {
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Printables text over the last circular badge */
+/* PRINTABLES label on existing Grade 6+ image */
+.nv-badge--printables {
+  position: relative;
+  overflow: visible;
+}
+
+.nv-badge__label {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #000000;
+  font-family: var(--nv-font);
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+  text-transform: uppercase;
+  z-index: 5;
+  font-style: oblique;
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Browse Our Library — Responsive Heading Fix */
+
+/* Mobile */
+@media (max-width: 560px) {
+  .nv-lib-title {
+    font-size: clamp(1rem, 5vw, 1.3rem);
+    padding: 8px 4px;
+    line-height: 1.25;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 360px) {
+  .nv-lib-title {
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+}
+
+
+
+
+
+/* =========================================
+   NOVAPLAY — Responsive Grade Badges
+   Desktop, Tablet & Mobile
+========================================= */
+
+/* Desktop */
+.nv-badges {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nv-badge-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-badge-gap);
+}
+
+.nv-badge {
+  flex: 0 0 var(--nv-badge);
+}
+
+/* Laptop & small desktop */
+@media (max-width: 1024px) {
+  :root {
+    --nv-badge: 90px;
+    --nv-badge-gap: 18px;
+  }
+
+  .nv-badge-row--2 {
+    margin-left: calc((var(--nv-badge) + var(--nv-badge-gap)) * 0.8);
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  :root {
+    --nv-badge: 82px;
+    --nv-badge-gap: 16px;
+  }
+
+  .nv-badges {
+    padding: 16px 8px;
+    align-items: center;
+  }
+
+  .nv-badge-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .nv-badge-row--2 {
+    margin-left: 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  :root {
+    --nv-badge: 76px;
+    --nv-badge-gap: 14px;
+  }
+
+  .nv-badges {
+    padding: 14px 4px;
+    gap: 20px;
+  }
+
+  .nv-badge-row {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .nv-badge {
+    flex: 0 0 var(--nv-badge);
+    width: var(--nv-badge);
+    height: var(--nv-badge);
+  }
+
+  .nv-badge img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nv-badge__label {
+    font-size: 11px;
+    top: -19px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  :root {
+    --nv-badge: 65px;
+    --nv-badge-gap: 10px;
+  }
+
+  .nv-badge-row {
+    gap: 12px;
+  }
+
+  .nv-badges {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 320px) {
+  :root {
+    --nv-badge: 58px;
+  }
+
+  .nv-badge-row {
+    gap: 9px;
+  }
+
+  .nv-badge__label {
+    font-size: 10px;
+  }
+}
